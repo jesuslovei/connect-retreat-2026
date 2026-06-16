@@ -1433,7 +1433,10 @@ const TRANSLATIONS = {
         <p>본 앱은 한 번 접속하여 로딩을 완료한 후에는 데이터나 와이파이 연결 없이도 모든 질문을 풀고 결과를 산출할 수 있습니다.</p>
       </div>
     `,
-    introText: "사랑의 5가지 언어와 사과의 5가지 언어는 관계를 단단하고 건강하게 가꾸는 최고의 지도입니다. 이번 2026 커넥트 리트릿을 통해 서로의 내면을 발견해 보세요."
+    introText: "사랑의 5가지 언어와 사과의 5가지 언어는 관계를 단단하고 건강하게 가꾸는 최고의 지도입니다. 이번 2026 커넥트 리트릿을 통해 서로의 내면을 발견해 보세요.",
+    loveLearn: "사랑의 언어 알아보기",
+    apologyLearn: "사과의 언어 알아보기",
+    angerLearn: "분노 다스리기 알아보기"
   },
   en: {
     appTitle: "2026 Connect Retreat",
@@ -1511,7 +1514,10 @@ const TRANSLATIONS = {
         <p>Once loaded, this app works fully offline without cellular data or Wi-Fi connections.</p>
       </div>
     `,
-    introText: "The 5 Love Languages and the 5 Apology Languages are key roadmaps for cultivating stronger, healthier relationships. Explore your heart and connect with others at the 2026 Connect Retreat."
+    introText: "The 5 Love Languages and the 5 Apology Languages are key roadmaps for cultivating stronger, healthier relationships. Explore your heart and connect with others at the 2026 Connect Retreat.",
+    loveLearn: "Learn About Love Languages",
+    apologyLearn: "Learn About Apology Languages",
+    angerLearn: "Learn About Anger Assessment"
   }
 };
 
@@ -1567,7 +1573,8 @@ const LANGUAGE_DETAILS = {
 
 let currentLanguage = localStorage.getItem("connect_retreat_lang") || "ko";
 let currentScreen = "home"; // home, quiz, results, info
-let activeQuizType = ""; // love, apology
+let activeQuizType = ""; // love, apology, anger
+let currentInfoFilter = "all"; // all, love, apology, anger
 let currentQuestionIndex = 0;
 let quizQuestions = [];
 let userAnswers = []; // Array of selected option objects (A or B)
@@ -1591,10 +1598,12 @@ const DOM = {
   loveTitle: document.getElementById("love-title"),
   loveDesc: document.getElementById("love-desc"),
   loveStartBtn: document.getElementById("love-start-btn"),
+  loveLearnBtn: document.getElementById("love-learn-btn"),
   apologyTitle: document.getElementById("apology-title"),
   apologyDesc: document.getElementById("apology-desc"),
   apologyStartBtn: document.getElementById("apology-start-btn"),
-  learnMenuBtn: document.getElementById("learn-menu-btn"),
+  apologyLearnBtn: document.getElementById("apology-learn-btn"),
+  angerLearnBtn: document.getElementById("anger-learn-btn"),
   
   // Quiz Screen Elements
   quizTitle: document.getElementById("quiz-type-title"),
@@ -1644,16 +1653,18 @@ function updateLanguageUI() {
   DOM.loveTitle.textContent = dictionary.loveQuizTitle;
   DOM.loveDesc.textContent = dictionary.loveQuizDesc;
   DOM.loveStartBtn.textContent = dictionary.startTest;
+  if (DOM.loveLearnBtn) DOM.loveLearnBtn.innerHTML = `📘 ${dictionary.loveLearn}`;
   DOM.apologyTitle.textContent = dictionary.apologyQuizTitle;
   DOM.apologyDesc.textContent = dictionary.apologyQuizDesc;
   DOM.apologyStartBtn.textContent = dictionary.startTest;
+  if (DOM.apologyLearnBtn) DOM.apologyLearnBtn.innerHTML = `📘 ${dictionary.apologyLearn}`;
   const angerTitle = document.getElementById("anger-title");
   const angerDesc = document.getElementById("anger-desc");
   const angerStartBtn = document.getElementById("anger-start-btn");
   if (angerTitle) angerTitle.textContent = dictionary.angerQuizTitle;
   if (angerDesc) angerDesc.textContent = dictionary.angerQuizDesc;
   if (angerStartBtn) angerStartBtn.textContent = dictionary.startTest;
-  DOM.learnMenuBtn.innerHTML = `📘 ${dictionary.learnMore}`;
+  if (DOM.angerLearnBtn) DOM.angerLearnBtn.innerHTML = `📘 ${dictionary.angerLearn}`;
   
   const manualOpenBtn = document.getElementById("manual-open-btn");
   const manualModalTitle = document.getElementById("manual-modal-title");
@@ -1670,12 +1681,18 @@ function updateLanguageUI() {
   DOM.nextBtn.innerHTML = `${currentQuestionIndex === quizQuestions.length - 1 ? dictionary.submit : dictionary.next} →`;
   
   // Results Screen
-  DOM.resultsHeading.textContent = `${activeQuizType === "love" ? dictionary.loveQuizTitle : (activeQuizType === "apology" ? dictionary.apologyQuizTitle : dictionary.angerQuizTitle)} ${dictionary.submit}`;
+  if (activeQuizType) {
+    DOM.resultsHeading.textContent = `${activeQuizType === "love" ? dictionary.loveQuizTitle : (activeQuizType === "apology" ? dictionary.apologyQuizTitle : dictionary.angerQuizTitle)} ${dictionary.submit}`;
+  }
   DOM.dominantBadge.textContent = dictionary.primaryLanguage;
   DOM.scoreBreakdownHeading.textContent = dictionary.scoreBreakdown;
   DOM.retakeBtn.innerHTML = `🔄 ${dictionary.retake}`;
   DOM.shareBtn.innerHTML = `🔗 ${dictionary.share}`;
-  DOM.learnMoreBtn.innerHTML = `📘 ${dictionary.learnMore}`;
+  if (activeQuizType) {
+    DOM.learnMoreBtn.innerHTML = `📘 ${activeQuizType === "love" ? dictionary.loveLearn : (activeQuizType === "apology" ? dictionary.apologyLearn : dictionary.angerLearn)}`;
+  } else {
+    DOM.learnMoreBtn.innerHTML = `📘 ${dictionary.learnMore}`;
+  }
   
   // Info Screen
   DOM.infoHeading.textContent = dictionary.languagesExplanations;
@@ -1689,7 +1706,7 @@ function updateLanguageUI() {
   } else if (currentScreen === "results") {
     calculateAndDisplayResults();
   } else if (currentScreen === "info") {
-    renderInfoDetails();
+    renderInfoDetails(currentInfoFilter);
   }
 }
 
@@ -1862,6 +1879,10 @@ let lastResultTextForCopy = "";
 
 function calculateAndDisplayResults() {
   const dictionary = TRANSLATIONS[currentLanguage];
+  
+  // Ensure results header has the correct quiz title
+  DOM.resultsHeading.textContent = `${activeQuizType === "love" ? dictionary.loveQuizTitle : (activeQuizType === "apology" ? dictionary.apologyQuizTitle : dictionary.angerQuizTitle)} ${dictionary.submit}`;
+  DOM.learnMoreBtn.innerHTML = `📘 ${activeQuizType === "love" ? dictionary.loveLearn : (activeQuizType === "apology" ? dictionary.apologyLearn : dictionary.angerLearn)}`;
   
   if (activeQuizType === "anger") {
     // 1. Calculate counts and total score
@@ -2069,36 +2090,115 @@ function copyResultsToClipboard() {
 
 // --- 8. INFO SCREEN RENDERING ---
 
-function renderInfoDetails() {
-  // Render Love Languages explanation cards
-  DOM.loveInfoList.innerHTML = "";
-  ["A", "B", "C", "D", "E"].forEach(type => {
-    const name = TRANSLATIONS[currentLanguage][`love_${type}`];
-    const desc = LANGUAGE_DETAILS.love[type][currentLanguage];
-    
-    const card = document.createElement("div");
-    card.className = "info-item";
-    card.innerHTML = `
-      <div class="info-name">${name}</div>
-      <div class="info-desc">${desc}</div>
-    `;
-    DOM.loveInfoList.appendChild(card);
-  });
+function renderInfoDetails(filterType = "all") {
+  const dictionary = TRANSLATIONS[currentLanguage];
   
-  // Render Apology Languages explanation cards
-  DOM.apologyInfoList.innerHTML = "";
-  ["R", "A", "M", "P", "F"].forEach(type => {
-    const name = TRANSLATIONS[currentLanguage][`apology_${type}`];
-    const desc = LANGUAGE_DETAILS.apology[type][currentLanguage];
-    
-    const card = document.createElement("div");
-    card.className = "info-item apology";
-    card.innerHTML = `
-      <div class="info-name">${name}</div>
-      <div class="info-desc">${desc}</div>
-    `;
-    DOM.apologyInfoList.appendChild(card);
-  });
+  // Get elements
+  const loveHeading = document.getElementById("love-info-heading");
+  const loveList = document.getElementById("love-info-list");
+  const apologyHeading = document.getElementById("apology-info-heading");
+  const apologyList = document.getElementById("apology-info-list");
+  const angerHeading = document.getElementById("anger-info-heading");
+  const angerList = document.getElementById("anger-info-list");
+  
+  // Determine visibility
+  const showLove = (filterType === "all" || filterType === "love");
+  const showApology = (filterType === "all" || filterType === "apology");
+  const showAnger = (filterType === "all" || filterType === "anger");
+  
+  // Render Love section
+  if (showLove) {
+    loveHeading.style.display = "block";
+    loveList.style.display = "block";
+    loveList.innerHTML = "";
+    ["A", "B", "C", "D", "E"].forEach(type => {
+      const name = TRANSLATIONS[currentLanguage][`love_${type}`];
+      const desc = LANGUAGE_DETAILS.love[type][currentLanguage];
+      
+      const card = document.createElement("div");
+      card.className = "info-item";
+      card.innerHTML = `
+        <div class="info-name">${name}</div>
+        <div class="info-desc">${desc}</div>
+      `;
+      loveList.appendChild(card);
+    });
+  } else {
+    loveHeading.style.display = "none";
+    loveList.style.display = "none";
+  }
+  
+  // Render Apology section
+  if (showApology) {
+    apologyHeading.style.display = "block";
+    apologyList.style.display = "block";
+    apologyList.innerHTML = "";
+    ["R", "A", "M", "P", "F"].forEach(type => {
+      const name = TRANSLATIONS[currentLanguage][`apology_${type}`];
+      const desc = LANGUAGE_DETAILS.apology[type][currentLanguage];
+      
+      const card = document.createElement("div");
+      card.className = "info-item apology";
+      card.innerHTML = `
+        <div class="info-name">${name}</div>
+        <div class="info-desc">${desc}</div>
+      `;
+      apologyList.appendChild(card);
+    });
+  } else {
+    apologyHeading.style.display = "none";
+    apologyList.style.display = "none";
+  }
+  
+  // Render Anger section
+  if (showAnger) {
+    if (angerHeading) {
+      angerHeading.style.display = "block";
+      angerHeading.textContent = activeQuizType === "anger" ? `${dictionary.angerQuizTitle} ${dictionary.learnMore}` : dictionary.angerQuizTitle;
+    }
+    if (angerList) {
+      angerList.style.display = "block";
+      angerList.innerHTML = "";
+      
+      const angerDetails = [
+        {
+          type: "C",
+          name: dictionary.anger_C,
+          desc: currentLanguage === "ko" 
+            ? "화를 건설적으로 해결하는 상태입니다. 자신의 분노를 올바르게 인지하고, 타인에게 상처를 주거나 나를 학대하지 않으면서 차분하고 존중 어린 방식으로 문제를 대화로 해결해 냅니다."
+            : "Constructive Management. You recognize your anger triggers and address them in a healthy, assertive, and respectful manner without lashing out or suppressing your feelings."
+        },
+        {
+          type: "B",
+          name: dictionary.anger_B,
+          desc: currentLanguage === "ko" 
+            ? "화를 안으로 꾹꾹 억누르는 성향입니다. 겉으로는 차분해 보이려 하지만 속으로는 서운함과 원망을 쌓아가며, 장기적으로는 자신을 학대하거나 우울감을 유발하는 감정의 앙금을 남깁니다."
+            : "Implode / Passive-Destructive. You keep anger inside and suppress your feelings, which creates internal stress, resentment, and a lingering emotional burden."
+        },
+        {
+          type: "A",
+          name: dictionary.anger_A,
+          desc: currentLanguage === "ko" 
+            ? "화를 밖으로 급격히 발산하는 성향입니다. 욱하는 순간 이성적인 통제력을 잃고 언성을 높이거나 거친 말, 신체적인 폭력을 행사하여 주변 사람들에게 상처를 주고 관계를 깨트립니다."
+            : "Explode / Active-Destructive. You react to anger instantly and volatilely, lashing out with words or actions that hurt others and damage trust in relationships."
+        }
+      ];
+      
+      angerDetails.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "info-item anger";
+        card.style.borderLeft = "4px solid var(--color-warn)";
+        card.innerHTML = `
+          <div class="info-name" style="color: var(--color-warn);">${item.name}</div>
+          <div class="info-desc">${item.desc}</div>
+        `;
+        angerList.appendChild(card);
+      });
+    }
+  } else {
+    if (angerHeading) angerHeading.style.display = "none";
+    if (angerList) angerList.style.display = "none";
+  }
 }
 
 
@@ -2126,15 +2226,32 @@ function setupEventListeners() {
   
   // Home Screen
   DOM.loveStartBtn.addEventListener("click", () => startQuiz("love"));
+  if (DOM.loveLearnBtn) {
+    DOM.loveLearnBtn.addEventListener("click", () => {
+      currentInfoFilter = "love";
+      showScreen("info");
+      renderInfoDetails(currentInfoFilter);
+    });
+  }
   DOM.apologyStartBtn.addEventListener("click", () => startQuiz("apology"));
+  if (DOM.apologyLearnBtn) {
+    DOM.apologyLearnBtn.addEventListener("click", () => {
+      currentInfoFilter = "apology";
+      showScreen("info");
+      renderInfoDetails(currentInfoFilter);
+    });
+  }
   const angerStartBtn = document.getElementById("anger-start-btn");
   if (angerStartBtn) {
     angerStartBtn.addEventListener("click", () => startQuiz("anger"));
   }
-  DOM.learnMenuBtn.addEventListener("click", () => {
-    showScreen("info");
-    renderInfoDetails();
-  });
+  if (DOM.angerLearnBtn) {
+    DOM.angerLearnBtn.addEventListener("click", () => {
+      currentInfoFilter = "anger";
+      showScreen("info");
+      renderInfoDetails(currentInfoFilter);
+    });
+  }
   
   // Quiz Screen
   DOM.prevBtn.addEventListener("click", goToPrevQuestion);
@@ -2144,8 +2261,9 @@ function setupEventListeners() {
   DOM.retakeBtn.addEventListener("click", () => startQuiz(activeQuizType));
   DOM.shareBtn.addEventListener("click", copyResultsToClipboard);
   DOM.learnMoreBtn.addEventListener("click", () => {
+    currentInfoFilter = activeQuizType;
     showScreen("info");
-    renderInfoDetails();
+    renderInfoDetails(currentInfoFilter);
   });
   
   // Info Screen
