@@ -1,4 +1,4 @@
-const CACHE_NAME = 'connect-retreat-quiz-v3';
+const CACHE_NAME = 'connect-retreat-quiz-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

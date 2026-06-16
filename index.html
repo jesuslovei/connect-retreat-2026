@@ -80,6 +80,9 @@
           📘 각 언어에 대해 알아보기
         </button>
       </div>
+      <footer class="home-footer">
+        <button id="manual-open-btn" class="footer-link-btn">📖 앱 사용 및 설치 설명서</button>
+      </footer>
     </section>
 
     <!-- 2. Quiz Interface Screen -->
@@ -165,6 +168,19 @@
     </section>
 
   </main>
+
+  <!-- App Manual Modal Overlay -->
+  <div class="modal-overlay" id="manual-modal">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3 id="manual-modal-title">📖 앱 사용 설명서</h3>
+        <button class="close-btn" id="manual-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="manual-modal-body">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification Overlay -->
   <div class="toast" id="toast-notification">복사되었습니다!</div>

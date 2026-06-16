@@ -1408,6 +1408,31 @@ const TRANSLATIONS = {
     anger_C: "건설적 관리 (Type C)",
     anger_B: "품음/억제형 (Type B)",
     anger_A: "폭발형 (Type A)",
+    manualLinkText: "📖 앱 사용 및 설치 설명서",
+    manualModalTitle: "📖 앱 사용 설명서",
+    manualContent: `
+      <div class="manual-section">
+        <h4>📱 모바일 앱 설치 방법 (PWA)</h4>
+        <p>리트릿 장소에서 인터넷이 차단되거나 끊겨도 사용할 수 있도록 기기에 앱을 설치할 수 있습니다.</p>
+        <ul>
+          <li><strong>아이폰 (iOS / Safari):</strong> 하단의 <strong>공유</strong> 아이콘(사각형에 위 화살표)을 누르고 <strong>'홈 화면에 추가'</strong>를 선택합니다.</li>
+          <li><strong>안드로이드 (Samsung / Chrome):</strong> 우측 상단의 점 3개 메뉴를 누르고 <strong>'홈 화면에 추가'</strong> 또는 <strong>'앱 설치'</strong>를 선택합니다.</li>
+        </ul>
+      </div>
+      <div class="manual-section">
+        <h4>✏️ 테스트 방법 및 활용</h4>
+        <p>1. 메인 화면에서 원하는 평가(사랑의 언어, 사과의 언어, 분노 다스리기)의 <strong>'테스트 시작하기'</strong> 버튼을 클릭합니다.</p>
+        <p>2. 질문의 선택지 중 자신을 가장 잘 설명하는 문항을 탭하면 자동으로 다음 질문으로 넘어갑니다.</p>
+      </div>
+      <div class="manual-section">
+        <h4>🔗 결과 공유 및 소그룹 나눔</h4>
+        <p>테스트 완료 후 결과 대시보드가 표시되면 하단의 <strong>'결과 복사하기'</strong> 버튼을 누르세요. 상세 결과 텍스트가 클립보드에 복사되며, 소그룹 단톡방에 간편하게 붙여넣어 나눌 수 있습니다.</p>
+      </div>
+      <div class="manual-section">
+        <h4>⚡ 오프라인(비행기 모드) 작동 지원</h4>
+        <p>본 앱은 한 번 접속하여 로딩을 완료한 후에는 데이터나 와이파이 연결 없이도 모든 질문을 풀고 결과를 산출할 수 있습니다.</p>
+      </div>
+    `,
     introText: "사랑의 5가지 언어와 사과의 5가지 언어는 관계를 단단하고 건강하게 가꾸는 최고의 지도입니다. 이번 2026 커넥트 리트릿을 통해 서로의 내면을 발견해 보세요."
   },
   en: {
@@ -1461,6 +1486,31 @@ const TRANSLATIONS = {
     anger_C: "Constructive (Type C)",
     anger_B: "Implode (Type B)",
     anger_A: "Explode (Type A)",
+    manualLinkText: "📖 App Guide & Installation",
+    manualModalTitle: "📖 App User Guide",
+    manualContent: `
+      <div class="manual-section">
+        <h4>📱 Install Mobile App (PWA)</h4>
+        <p>You can install this app on your phone so it works fully offline at the retreat venue.</p>
+        <ul>
+          <li><strong>iPhone (iOS / Safari):</strong> Tap the <strong>Share</strong> button and select <strong>'Add to Home Screen'</strong>.</li>
+          <li><strong>Android (Chrome):</strong> Tap the menu (three dots) and select <strong>'Add to home screen'</strong> or <strong>'Install app'</strong>.</li>
+        </ul>
+      </div>
+      <div class="manual-section">
+        <h4>✏️ Assessment Flow</h4>
+        <p>1. Tap <strong>'Start Assessment'</strong> for Love Languages, Apology Languages, or Anger Assessment.</p>
+        <p>2. Tap the statement that best describes you to automatically advance to the next question.</p>
+      </div>
+      <div class="manual-section">
+        <h4>🔗 Copy & Share Results</h4>
+        <p>On the results screen, tap <strong>'Copy Results'</strong>. This copies a clean summary of your profile to the clipboard, allowing you to easily paste it into your small group chat.</p>
+      </div>
+      <div class="manual-section">
+        <h4>⚡ Full Offline Support</h4>
+        <p>Once loaded, this app works fully offline without cellular data or Wi-Fi connections.</p>
+      </div>
+    `,
     introText: "The 5 Love Languages and the 5 Apology Languages are key roadmaps for cultivating stronger, healthier relationships. Explore your heart and connect with others at the 2026 Connect Retreat."
   }
 };
@@ -1604,6 +1654,13 @@ function updateLanguageUI() {
   if (angerDesc) angerDesc.textContent = dictionary.angerQuizDesc;
   if (angerStartBtn) angerStartBtn.textContent = dictionary.startTest;
   DOM.learnMenuBtn.innerHTML = `📘 ${dictionary.learnMore}`;
+  
+  const manualOpenBtn = document.getElementById("manual-open-btn");
+  const manualModalTitle = document.getElementById("manual-modal-title");
+  const manualModalBody = document.getElementById("manual-modal-body");
+  if (manualOpenBtn) manualOpenBtn.textContent = dictionary.manualLinkText;
+  if (manualModalTitle) manualModalTitle.textContent = dictionary.manualModalTitle;
+  if (manualModalBody) manualModalBody.innerHTML = dictionary.manualContent;
   
   // Quiz Page (Dynamic Text is loaded in renderQuestion, but UI elements updated here)
   if (activeQuizType) {
@@ -2093,6 +2150,32 @@ function setupEventListeners() {
   
   // Info Screen
   DOM.infoHomeBtn.addEventListener("click", () => showScreen("home"));
+  
+  // App Manual Modal listeners
+  const manualModal = document.getElementById("manual-modal");
+  const manualOpenBtn = document.getElementById("manual-open-btn");
+  const manualCloseBtn = document.getElementById("manual-close-btn");
+  
+  if (manualOpenBtn && manualModal) {
+    manualOpenBtn.addEventListener("click", () => {
+      manualModal.classList.add("active");
+    });
+  }
+  
+  if (manualCloseBtn && manualModal) {
+    manualCloseBtn.addEventListener("click", () => {
+      manualModal.classList.remove("active");
+    });
+  }
+  
+  // Close modal when clicking outside content
+  if (manualModal) {
+    manualModal.addEventListener("click", (e) => {
+      if (e.target === manualModal) {
+        manualModal.classList.remove("active");
+      }
+    });
+  }
 }
 
 // Service Worker Registration for PWA support
