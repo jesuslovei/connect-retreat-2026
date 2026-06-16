@@ -1,0 +1,22 @@
+{
+  "name": "2026 Connect Retreat Quiz",
+  "short_name": "Connect Quiz",
+  "description": "Bilingual Love & Apology Languages Quiz for the 2026 Connect Retreat.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090915",
+  "theme_color": "#090915",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

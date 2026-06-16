@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- Ensure proper scaling on mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2026 Connect Retreat - Love & Apology Languages Quiz</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="A bilingual (Korean/English) personality profile test for the 5 Love Languages and 5 Apology Languages. Custom-built for the 2026 Connect Retreat.">
+  <meta name="theme-color" content="#090915">
+  
+  <!-- Mobile Web App Capability (iOS/Android PWA) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Connect Quiz">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header>
+    <div class="logo-container" id="logo-container">
+      <span class="logo-text" id="app-title">2026 Connect Retreat</span>
+      <span class="retreat-badge" id="app-subtitle">Love & Apology Quiz</span>
+    </div>
+    <div class="controls-group">
+      <button class="home-icon-btn" id="home-icon-btn" style="display: none;" title="Go Home">🏠</button>
+      <button class="lang-btn" id="lang-toggle-btn">🌐 English</button>
+    </div>
+  </header>
+
+  <!-- Main Viewport Container -->
+  <main>
+    
+    <!-- 1. Welcome / Home Screen -->
+    <section class="screen active" id="home-screen">
+      <div class="hero-section">
+        <!-- Connect Retreat Banner Logo (If exists, it renders. Text description fallback is supported) -->
+        <img src="2026_connect_retreat.png" alt="2026 Connect Retreat Banner" class="retreat-logo-img" onerror="this.style.display='none'">
+        <h1 class="hero-title" id="welcome-heading">2026 Connect Retreat</h1>
+        <p class="hero-subtitle" id="intro-text">
+          사랑의 5가지 언어와 사과의 5가지 언어는 관계를 단단하고 건강하게 가꾸는 최고의 지도입니다. 이번 2026 커넥트 리트릿을 통해 서로의 내면을 발견해 보세요.
+        </p>
+      </div>
+
+      <div class="menu-options">
+        <!-- Love Languages Card -->
+        <div class="menu-card glass-card" id="love-card">
+          <div class="menu-icon">❤️</div>
+          <h3 id="love-title">사랑의 5가지 언어</h3>
+          <p id="love-desc">나와 상대방이 사랑을 느끼는 방식을 확인해 보세요. (총 30문항)</p>
+          <button class="action-btn primary" id="love-start-btn" style="margin-top: 20px; width: 100%;">테스트 시작하기</button>
+        </div>
+
+        <!-- Apology Languages Card -->
+        <div class="menu-card glass-card apology-card" id="apology-card">
+          <div class="menu-icon">🙏</div>
+          <h3 id="apology-title">사과의 5가지 언어</h3>
+          <p id="apology-desc">어떤 사과를 받을 때 상처가 치유되고 관계가 회복되는지 알아봅니다. (총 20문항)</p>
+          <button class="action-btn secondary" id="apology-start-btn" style="margin-top: 20px; width: 100%;">테스트 시작하기</button>
+        </div>
+
+        <!-- Anger Assessment Card -->
+        <div class="menu-card glass-card anger-card" id="anger-card">
+          <div class="menu-icon">⚡</div>
+          <h3 id="anger-title">분노 다스리기 평가</h3>
+          <p id="anger-desc">내가 분노를 조절하는 성향과 다스리는 상태를 진단해 보세요. (총 12문항)</p>
+          <button class="action-btn secondary" id="anger-start-btn" style="margin-top: 20px; width: 100%;">테스트 시작하기</button>
+        </div>
+
+        <!-- Learn More Card -->
+        <button class="action-btn" id="learn-menu-btn" style="width: 100%;">
+          📘 각 언어에 대해 알아보기
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Quiz Interface Screen -->
+    <section class="screen" id="quiz-screen">
+      <div class="glass-card">
+        <div class="quiz-header">
+          <div class="quiz-meta">
+            <span id="quiz-type-title">사랑의 5가지 언어</span>
+            <span id="question-progress">질문 1 / 30</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="quiz-body">
+          <!-- Scenario prompt shown only for Apology situations -->
+          <div class="quiz-question-prompt" id="scenario-prompt" style="display: none;">
+            상황: 누군가 나를 서운하게 만들었을 때...
+          </div>
+          
+          <div class="options-container" id="options-container">
+            <!-- Option buttons will be dynamically rendered here -->
+          </div>
+        </div>
+
+        <div class="quiz-footer">
+          <button class="nav-btn" id="prev-btn">← 이전</button>
+          <button class="nav-btn" id="next-btn">다음 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Results Screen -->
+    <section class="screen" id="results-screen">
+      <div class="glass-card dominant-card">
+        <div class="results-header">
+          <h2 id="results-heading">테스트 결과</h2>
+          <span class="dominant-badge" id="dominant-badge">나의 대표 언어</span>
+          <h1 class="dominant-name" id="dominant-name">함께하는 시간</h1>
+        </div>
+        <p class="dominant-description" id="dominant-description">
+          대표 언어에 대한 설명이 들어갑니다.
+        </p>
+      </div>
+
+      <div class="glass-card">
+        <h3 id="score-breakdown-heading">세부 점수 분포</h3>
+        <div class="chart-bar-container" id="chart-container">
+          <!-- Dynamic progress bars inserted here -->
+        </div>
+      </div>
+
+      <div class="action-group">
+        <button class="action-btn primary" id="share-btn">🔗 결과 복사하기</button>
+        <button class="action-btn secondary" id="learn-more-btn">📘 언어 설명보기</button>
+      </div>
+      
+      <button class="action-btn" id="retake-btn" style="width: 100%; margin-top: 16px;">
+        🔄 테스트 다시하기
+      </button>
+    </section>
+
+    <!-- 4. Info/Learn Screen -->
+    <section class="screen" id="info-screen">
+      <div class="glass-card">
+        <h2 class="info-title" id="info-heading">언어 가이드북</h2>
+        
+        <h3 class="info-title" id="love-info-heading" style="color: var(--color-primary); border: none; font-size: 1.3rem; margin-top: 10px;">사랑의 5가지 언어</h3>
+        <div id="love-info-list">
+          <!-- Inserted dynamically -->
+        </div>
+
+        <h3 class="info-title" id="apology-info-heading" style="color: var(--color-secondary); border: none; font-size: 1.3rem; margin-top: 30px;">사과의 5가지 언어</h3>
+        <div id="apology-info-list">
+          <!-- Inserted dynamically -->
+        </div>
+      </div>
+
+      <button class="action-btn primary" id="info-home-btn" style="width: 100%;">
+        홈으로 돌아가기
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification Overlay -->
+  <div class="toast" id="toast-notification">복사되었습니다!</div>
+
+  <!-- Javascript -->
+  <script src="app.js"></script>
+</body>
+</html>
