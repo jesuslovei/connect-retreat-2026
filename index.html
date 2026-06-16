@@ -78,8 +78,9 @@
           <button class="action-btn" id="anger-learn-btn" style="margin-top: 10px; width: 100%;">📘 분노 다스리기 알아보기</button>
         </div>
       </div>
-      <footer class="home-footer">
+      <footer class="home-footer" style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
         <button id="manual-open-btn" class="footer-link-btn">📖 앱 사용 및 설치 설명서</button>
+        <button id="facilitator-open-btn" class="footer-link-btn" style="opacity: 0.7;">⚙️ 인도자용 도구</button>
       </footer>
     </section>
 
@@ -134,6 +135,23 @@
         </div>
       </div>
 
+      <div class="share-options-container" style="margin-bottom: 15px; border-top: 1px solid var(--border-light); padding-top: 15px;">
+        <div class="toggle-option" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span id="share-anger-label" style="font-size: 0.9rem; color: var(--text-muted);">분노 다스리기 평가 결과 포함</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-share-anger" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+        <div class="toggle-option" style="display: flex; justify-content: space-between; align-items: center;">
+          <span id="share-details-label" style="font-size: 0.9rem; color: var(--text-muted);">세부 점수 수치 포함</span>
+          <label class="switch">
+            <input type="checkbox" id="toggle-share-details" checked>
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
       <div class="action-group">
         <button class="action-btn primary" id="share-btn">🔗 결과 복사하기</button>
         <button class="action-btn secondary" id="learn-more-btn">📘 언어 설명보기</button>
@@ -170,7 +188,93 @@
       </button>
     </section>
 
+    <!-- 5. Facilitator Tools Screen -->
+    <section class="screen" id="facilitator-screen">
+      <div class="glass-card">
+        <h2 class="info-title" id="facilitator-heading">⚙️ 인도자용 도구</h2>
+        <p class="facilitator-intro" id="facilitator-desc" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">조원들의 결과 텍스트들을 모아서 분석하고 자동으로 소그룹 조를 편성합니다.</p>
+        
+        <textarea id="results-input" placeholder="조원들이 공유한 결과 메시지들을 여기에 모두 붙여넣으세요..." style="width: 100%; height: 150px; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-light); background: rgba(255,255,255,0.02); color: var(--text-main); font-family: inherit; font-size: 0.9rem; box-sizing: border-box; resize: vertical;"></textarea>
+        <button class="action-btn primary" id="parse-results-btn" style="margin-top: 15px; width: 100%;">결과 가져오기 및 분석</button>
+      </div>
+
+      <!-- Members Stats Section -->
+      <div class="glass-card" id="members-list-card" style="display: none; margin-top: 20px;">
+        <div class="card-header-flex" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+          <h3 id="member-table-title" style="margin: 0; font-size: 1.15rem;">참가자 성향 목록</h3>
+          <span class="member-count-badge" id="member-count-badge" style="background: var(--color-primary); color: var(--text-bright); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;">총 0명</span>
+        </div>
+        <div class="table-scroll-container" style="overflow-x: auto; width: 100%;">
+          <table class="data-table" id="members-table" style="width: 100%; border-collapse: collapse; margin-bottom: 15px; min-width: 450px;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-light);">
+                <th id="th-name" style="text-align: left; padding: 10px; font-size: 0.85rem; color: var(--text-muted);">이름/닉네임</th>
+                <th id="th-love" style="text-align: left; padding: 10px; font-size: 0.85rem; color: var(--text-muted);">사랑의 언어</th>
+                <th id="th-apology" style="text-align: left; padding: 10px; font-size: 0.85rem; color: var(--text-muted);">사과의 언어</th>
+                <th id="th-anger" style="text-align: left; padding: 10px; font-size: 0.85rem; color: var(--text-muted);">분노 등급</th>
+              </tr>
+            </thead>
+            <tbody id="members-table-body">
+              <!-- Rows loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Match Configuration -->
+        <div class="match-config-group" style="margin-top: 25px; border-top: 1px solid var(--border-light); padding-top: 20px;">
+          <div class="input-inline" style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+            <label for="group-count" id="group-count-label" style="font-weight: 700; font-size: 0.95rem;">편성할 조 개수:</label>
+            <input type="number" id="group-count" min="1" max="20" value="3" style="width: 70px; padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: rgba(255,255,255,0.05); color: var(--text-main); font-weight: 700; text-align: center;">
+          </div>
+          
+          <div style="margin-top: 15px; margin-bottom: 15px;">
+            <span id="match-criteria-label" style="display: block; font-weight: 700; margin-bottom: 10px; font-size: 0.95rem;">조 편성 기준:</span>
+            <div class="radio-option" style="display: flex; align-items: center; gap: 10px;">
+              <input type="radio" id="crit-diverse" name="criteria" value="diverse" checked>
+              <label for="crit-diverse" id="criteria-diverse-label" style="font-size: 0.9rem; color: var(--text-main);">사랑의 언어가 골고루 섞이게 (추천)</label>
+            </div>
+            <div class="radio-option" style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
+              <input type="radio" id="crit-similar" name="criteria" value="similar">
+              <label for="crit-similar" id="criteria-similar-label" style="font-size: 0.9rem; color: var(--text-main);">사랑의 언어가 비슷한 사람끼리</label>
+            </div>
+          </div>
+          
+          <button class="action-btn" id="generate-groups-btn" style="margin-top: 20px; width: 100%; background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%); color: var(--text-bright); border: none; box-shadow: 0 4px 15px rgba(236,72,153,0.3);">소그룹 조 편성 실행</button>
+        </div>
+      </div>
+
+      <!-- Match Results Section -->
+      <div class="glass-card" id="groups-result-card" style="display: none; margin-top: 20px;">
+        <h3 id="groups-result-title" style="margin-top: 0; margin-bottom: 15px; font-size: 1.15rem;">소그룹 편성 결과</h3>
+        <div class="groups-container" id="groups-container">
+          <!-- Team lists generated dynamically -->
+        </div>
+        <button class="action-btn primary" id="copy-groups-btn" style="margin-top: 20px; width: 100%;">조 편성 결과 복사</button>
+      </div>
+
+      <button class="action-btn" id="facilitator-back-btn" style="width: 100%; margin-top: 20px;">
+        뒤로 가기
+      </button>
+    </section>
+
   </main>
+
+  <!-- Nickname Input Modal Overlay -->
+  <div class="modal-overlay" id="nickname-modal">
+    <div class="modal-content glass-card" style="max-width: 450px;">
+      <div class="modal-header">
+        <h3 id="nickname-modal-title" style="margin: 0;">닉네임 입력 (익명 권장)</h3>
+        <button class="close-btn" id="nickname-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="nickname-notice" id="nickname-notice" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 15px;">
+          이 닉네임은 소그룹 조 편성을 위해 사용됩니다. 실명 외에 본인만 식별 가능한 닉네임이나 난수(예: 생일, 휴대폰 뒷자리) 입력을 적극 권장합니다. 귀하의 입력 데이터는 어떠한 외부 서버로도 전송되지 않으며, 오직 본인 기기 내에만 안전하게 보관됩니다.
+        </p>
+        <input type="text" id="nickname-input" maxlength="15" placeholder="예: 1004, 초록나무, 길동이" style="width: 100%; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-light); background: rgba(255,255,255,0.05); color: var(--text-main); font-size: 1rem; margin-bottom: 15px; box-sizing: border-box;">
+        <button class="action-btn primary" id="nickname-submit-btn" style="width: 100%;">테스트 시작</button>
+      </div>
+    </div>
+  </div>
 
   <!-- App Manual Modal Overlay -->
   <div class="modal-overlay" id="manual-modal">

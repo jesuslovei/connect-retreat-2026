@@ -1436,7 +1436,34 @@ const TRANSLATIONS = {
     introText: "사랑의 5가지 언어와 사과의 5가지 언어는 관계를 단단하고 건강하게 가꾸는 최고의 지도입니다. 이번 2026 커넥트 리트릿을 통해 서로의 내면을 발견해 보세요.",
     loveLearn: "사랑의 언어 알아보기",
     apologyLearn: "사과의 언어 알아보기",
-    angerLearn: "분노 다스리기 알아보기"
+    angerLearn: "분노 다스리기 알아보기",
+    nicknameModalTitle: "닉네임 입력 (익명 권장)",
+    nicknameNotice: "이 닉네임은 소그룹 조 편성을 위해 사용됩니다. 실명 외에 본인만 식별 가능한 닉네임이나 난수(예: 생일, 휴대폰 뒷자리) 입력을 적극 권장합니다. 귀하의 입력 데이터는 어떠한 외부 서버로도 전송되지 않으며, 오직 본인 기기 내에만 안전하게 보관됩니다.",
+    nicknamePlaceholder: "예: 1004, 초록나무, 길동이",
+    startQuizBtn: "테스트 시작",
+    nicknameRequired: "닉네임을 입력해 주세요!",
+    shareAngerOption: "분노 다스리기 평가 결과 포함",
+    shareDetailsOption: "세부 점수 수치 포함",
+    facilitatorTitle: "⚙️ 인도자용 도구",
+    facilitatorDesc: "조원들의 결과 텍스트들을 모아서 분석하고 자동으로 소그룹 조를 편성합니다.",
+    inputResultsPlaceholder: "조원들이 공유한 결과 메시지들을 여기에 모두 붙여넣으세요. (여러 명의 메시지를 연달아 복사/붙여넣기 해도 됩니다)",
+    parseResultsBtn: "결과 가져오기 및 분석",
+    memberTableTitle: "참가자 성향 목록",
+    memberNameCol: "이름/닉네임",
+    memberLoveCol: "사랑의 언어",
+    memberApologyCol: "사과의 언어",
+    memberAngerCol: "분노 등급",
+    totalMembers: "총 참가자",
+    groupCountLabel: "편성할 조 개수:",
+    matchCriteriaLabel: "조 편성 기준:",
+    criteriaDiverse: "사랑의 언어가 서로 골고루 섞이게 (추천)",
+    criteriaSimilar: "사랑의 언어가 비슷한 사람끼리",
+    generateGroupsBtn: "소그룹 조 편성 실행",
+    groupsResultTitle: "소그룹 편성 결과",
+    copyGroupsBtn: "조 편성 결과 복사",
+    groupsCopied: "조 편성 결과가 클립보드에 복사되었습니다!",
+    noDataFound: "유효한 결과 텍스트를 찾지 못했습니다. 올바른 복사본인지 확인해 주세요.",
+    backBtn: "뒤로 가기"
   },
   en: {
     appTitle: "2026 Connect Retreat",
@@ -1517,7 +1544,34 @@ const TRANSLATIONS = {
     introText: "The 5 Love Languages and the 5 Apology Languages are key roadmaps for cultivating stronger, healthier relationships. Explore your heart and connect with others at the 2026 Connect Retreat.",
     loveLearn: "Learn About Love Languages",
     apologyLearn: "Learn About Apology Languages",
-    angerLearn: "Learn About Anger Assessment"
+    angerLearn: "Learn About Anger Assessment",
+    nicknameModalTitle: "Enter Nickname (Anonymous)",
+    nicknameNotice: "This nickname is used for group matching. To protect your privacy, we highly recommend using a nickname or code (e.g., birthday, last 4 digits of phone) instead of your real name. Your data is processed entirely locally and never sent to any server.",
+    nicknamePlaceholder: "e.g., 1004, GreenTree, Robin",
+    startQuizBtn: "Start Quiz",
+    nicknameRequired: "Please enter a nickname!",
+    shareAngerOption: "Include Anger Assessment in shared text",
+    shareDetailsOption: "Include detailed score values",
+    facilitatorTitle: "⚙️ Facilitator Tools",
+    facilitatorDesc: "Paste members' quiz results to analyze and auto-match them into groups.",
+    inputResultsPlaceholder: "Paste all shared result text messages here. (You can paste multiple messages one after another)",
+    parseResultsBtn: "Import & Analyze Results",
+    memberTableTitle: "Participant Profiles",
+    memberNameCol: "Name/Nickname",
+    memberLoveCol: "Love Language",
+    memberApologyCol: "Apology Language",
+    memberAngerCol: "Anger Level",
+    totalMembers: "Total Members",
+    groupCountLabel: "Number of Groups:",
+    matchCriteriaLabel: "Matching Criteria:",
+    criteriaDiverse: "Mix different Love Languages (Recommended)",
+    criteriaSimilar: "Group similar Love Languages",
+    generateGroupsBtn: "Auto-Match Groups",
+    groupsResultTitle: "Group Matching Results",
+    copyGroupsBtn: "Copy Group Results",
+    groupsCopied: "Group matching results copied to clipboard!",
+    noDataFound: "No valid quiz result texts found. Please verify the pasted content.",
+    backBtn: "Back"
   }
 };
 
@@ -1579,6 +1633,12 @@ let currentQuestionIndex = 0;
 let quizQuestions = [];
 let userAnswers = []; // Array of selected option objects (A or B)
 
+// Facilitator & Nickname State Variables
+let userNickname = "";
+let pendingQuizStartType = "";
+let parsedMembers = []; // parsed participant data list
+let lastMatchedTeamsText = ""; // text for clipboard copy
+
 // Dom Cache
 const DOM = {
   appTitle: document.getElementById("app-title"),
@@ -1592,6 +1652,7 @@ const DOM = {
   quizScreen: document.getElementById("quiz-screen"),
   resultsScreen: document.getElementById("results-screen"),
   infoScreen: document.getElementById("info-screen"),
+  facilitatorScreen: document.getElementById("facilitator-screen"),
   
   // Home Screen Elements
   introText: document.getElementById("intro-text"),
@@ -1604,6 +1665,7 @@ const DOM = {
   apologyStartBtn: document.getElementById("apology-start-btn"),
   apologyLearnBtn: document.getElementById("apology-learn-btn"),
   angerLearnBtn: document.getElementById("anger-learn-btn"),
+  facilitatorOpenBtn: document.getElementById("facilitator-open-btn"),
   
   // Quiz Screen Elements
   quizTitle: document.getElementById("quiz-type-title"),
@@ -1624,6 +1686,8 @@ const DOM = {
   retakeBtn: document.getElementById("retake-btn"),
   shareBtn: document.getElementById("share-btn"),
   learnMoreBtn: document.getElementById("learn-more-btn"),
+  toggleShareAnger: document.getElementById("toggle-share-anger"),
+  toggleShareDetails: document.getElementById("toggle-share-details"),
   
   // Info Screen Elements
   infoHeading: document.getElementById("info-heading"),
@@ -1632,6 +1696,25 @@ const DOM = {
   apologyInfoHeading: document.getElementById("apology-info-heading"),
   apologyInfoList: document.getElementById("apology-info-list"),
   infoHomeBtn: document.getElementById("info-home-btn"),
+  
+  // Nickname Modal Elements
+  nicknameModal: document.getElementById("nickname-modal"),
+  nicknameInput: document.getElementById("nickname-input"),
+  nicknameSubmitBtn: document.getElementById("nickname-submit-btn"),
+  nicknameCloseBtn: document.getElementById("nickname-close-btn"),
+  
+  // Facilitator Screen Elements
+  resultsInput: document.getElementById("results-input"),
+  parseResultsBtn: document.getElementById("parse-results-btn"),
+  membersListCard: document.getElementById("members-list-card"),
+  membersTableBody: document.getElementById("members-table-body"),
+  memberCountBadge: document.getElementById("member-count-badge"),
+  groupCount: document.getElementById("group-count"),
+  generateGroupsBtn: document.getElementById("generate-groups-btn"),
+  groupsResultCard: document.getElementById("groups-result-card"),
+  groupsContainer: document.getElementById("groups-container"),
+  copyGroupsBtn: document.getElementById("copy-groups-btn"),
+  facilitatorBackBtn: document.getElementById("facilitator-back-btn"),
   
   // Toast
   toast: document.getElementById("toast-notification")
@@ -1700,6 +1783,61 @@ function updateLanguageUI() {
   DOM.apologyInfoHeading.textContent = dictionary.apologyExplanationTitle;
   DOM.infoHomeBtn.textContent = dictionary.backToHome;
   
+  // Facilitator & Nickname & Sharing Toggles Translation
+  if (DOM.facilitatorOpenBtn) DOM.facilitatorOpenBtn.textContent = dictionary.facilitatorTitle;
+  
+  const shareAngerLabel = document.getElementById("share-anger-label");
+  const shareDetailsLabel = document.getElementById("share-details-label");
+  if (shareAngerLabel) shareAngerLabel.textContent = dictionary.shareAngerOption;
+  if (shareDetailsLabel) shareDetailsLabel.textContent = dictionary.shareDetailsOption;
+  
+  const nicknameModalTitle = document.getElementById("nickname-modal-title");
+  const nicknameNotice = document.getElementById("nickname-notice");
+  const nicknameInput = document.getElementById("nickname-input");
+  const nicknameSubmitBtn = document.getElementById("nickname-submit-btn");
+  if (nicknameModalTitle) nicknameModalTitle.textContent = dictionary.nicknameModalTitle;
+  if (nicknameNotice) nicknameNotice.textContent = dictionary.nicknameNotice;
+  if (nicknameInput) nicknameInput.placeholder = dictionary.nicknamePlaceholder;
+  if (nicknameSubmitBtn) nicknameSubmitBtn.textContent = dictionary.startQuizBtn;
+  
+  const facilitatorHeading = document.getElementById("facilitator-heading");
+  const facilitatorDesc = document.getElementById("facilitator-desc");
+  const resultsInput = document.getElementById("results-input");
+  const parseResultsBtn = document.getElementById("parse-results-btn");
+  const thName = document.getElementById("th-name");
+  const thLove = document.getElementById("th-love");
+  const thApology = document.getElementById("th-apology");
+  const thAnger = document.getElementById("th-anger");
+  const groupCountLabel = document.getElementById("group-count-label");
+  const matchCriteriaLabel = document.getElementById("match-criteria-label");
+  const criteriaDiverseLabel = document.getElementById("criteria-diverse-label");
+  const criteriaSimilarLabel = document.getElementById("criteria-similar-label");
+  const generateGroupsBtn = document.getElementById("generate-groups-btn");
+  const groupsResultTitle = document.getElementById("groups-result-title");
+  const copyGroupsBtn = document.getElementById("copy-groups-btn");
+  const facilitatorBackBtn = document.getElementById("facilitator-back-btn");
+  const memberTableTitle = document.getElementById("member-table-title");
+  if (facilitatorHeading) facilitatorHeading.textContent = dictionary.facilitatorTitle;
+  if (facilitatorDesc) facilitatorDesc.textContent = dictionary.facilitatorDesc;
+  if (resultsInput) resultsInput.placeholder = dictionary.inputResultsPlaceholder;
+  if (parseResultsBtn) parseResultsBtn.textContent = dictionary.parseResultsBtn;
+  if (thName) thName.textContent = dictionary.memberNameCol;
+  if (thLove) thLove.textContent = dictionary.memberLoveCol;
+  if (thApology) thApology.textContent = dictionary.memberApologyCol;
+  if (thAnger) thAnger.textContent = dictionary.memberAngerCol;
+  if (groupCountLabel) groupCountLabel.textContent = dictionary.groupCountLabel;
+  if (matchCriteriaLabel) matchCriteriaLabel.textContent = dictionary.matchCriteriaLabel;
+  if (criteriaDiverseLabel) criteriaDiverseLabel.textContent = dictionary.criteriaDiverse;
+  if (criteriaSimilarLabel) criteriaSimilarLabel.textContent = dictionary.criteriaSimilar;
+  if (generateGroupsBtn) generateGroupsBtn.textContent = dictionary.generateGroupsBtn;
+  if (groupsResultTitle) groupsResultTitle.textContent = dictionary.groupsResultTitle;
+  if (copyGroupsBtn) copyGroupsBtn.textContent = dictionary.copyGroupsBtn;
+  if (facilitatorBackBtn) facilitatorBackBtn.textContent = dictionary.backBtn;
+  if (memberTableTitle) memberTableTitle.textContent = dictionary.memberTableTitle;
+  if (DOM.membersListCard && DOM.membersListCard.style.display !== "none") {
+    if (DOM.memberCountBadge) DOM.memberCountBadge.textContent = `${dictionary.totalMembers} ${parsedMembers.length}${currentLanguage === "ko" ? "명" : ""}`;
+  }
+  
   // Load dynamic contents if active
   if (currentScreen === "quiz") {
     renderQuestion();
@@ -1727,6 +1865,7 @@ function showScreen(screenId) {
   DOM.quizScreen.classList.remove("active");
   DOM.resultsScreen.classList.remove("active");
   DOM.infoScreen.classList.remove("active");
+  if (DOM.facilitatorScreen) DOM.facilitatorScreen.classList.remove("active");
   
   // Show active screen
   if (screenId === "home") {
@@ -1740,6 +1879,9 @@ function showScreen(screenId) {
     DOM.homeIconBtn.style.display = "block";
   } else if (screenId === "info") {
     DOM.infoScreen.classList.add("active");
+    DOM.homeIconBtn.style.display = "block";
+  } else if (screenId === "facilitator") {
+    if (DOM.facilitatorScreen) DOM.facilitatorScreen.classList.add("active");
     DOM.homeIconBtn.style.display = "block";
   }
   
@@ -1925,6 +2067,11 @@ function calculateAndDisplayResults() {
     DOM.dominantName.textContent = `${displayName} (${totalScore} / 24)`;
     DOM.dominantDescription.textContent = displayDescription;
     
+    // Update participant history
+    participantHistory.nickname = userNickname;
+    participantHistory.angerScore = totalScore;
+    participantHistory.angerLevel = displayName;
+    
     // Clear and render score breakdown
     DOM.chartContainer.innerHTML = "";
     
@@ -2005,10 +2152,13 @@ function calculateAndDisplayResults() {
     if (activeQuizType === "love") {
       displayName = dictionary[`love_${dominantType}`];
       displayDescription = LANGUAGE_DETAILS.love[dominantType][currentLanguage];
+      participantHistory.love = displayName;
     } else {
       displayName = dictionary[`apology_${dominantType}`];
       displayDescription = LANGUAGE_DETAILS.apology[dominantType][currentLanguage];
+      participantHistory.apology = displayName;
     }
+    participantHistory.nickname = userNickname;
     
     // Update dominant display
     DOM.dominantName.textContent = displayName;
@@ -2044,28 +2194,14 @@ function calculateAndDisplayResults() {
         }, 50);
       });
       
-    // Prepare Clipboard text
-    let resultStr = `[2026 Connect Retreat - Quiz Result]\n`;
-    resultStr += `Assessment: ${activeQuizType === "love" ? dictionary.loveQuizTitle : dictionary.apologyQuizTitle}\n`;
-    resultStr += `My Primary Language: ${displayName}\n\n`;
-    resultStr += `${dictionary.scoreBreakdown}:\n`;
-    
-    Object.keys(scores)
-      .sort((x, y) => scores[y] - scores[x])
-      .forEach(type => {
-        const label = activeQuizType === "love" ? dictionary[`love_${type}`] : dictionary[`apology_${type}`];
-        resultStr += `- ${label}: ${scores[type]} / ${maxAllowedPoints}\n`;
-      });
-      
-    resultStr += `\nTest powered by connect-retreat.com`;
-    lastResultTextForCopy = resultStr;
   }
 }
 
 function copyResultsToClipboard() {
-  if (!lastResultTextForCopy) return;
+  const formattedText = buildResultTextForCopy();
+  if (!formattedText) return;
   
-  navigator.clipboard.writeText(lastResultTextForCopy)
+  navigator.clipboard.writeText(formattedText)
     .then(() => {
       showToast(TRANSLATIONS[currentLanguage].copied);
     })
@@ -2073,7 +2209,7 @@ function copyResultsToClipboard() {
       console.error("Clipboard copy failed: ", err);
       // Fallback
       const textarea = document.createElement("textarea");
-      textarea.value = lastResultTextForCopy;
+      textarea.value = formattedText;
       textarea.style.position = "fixed";
       document.body.appendChild(textarea);
       textarea.select();
@@ -2084,6 +2220,273 @@ function copyResultsToClipboard() {
         showToast("Copy failed, please take a screenshot!");
       }
       document.body.removeChild(textarea);
+    });
+}
+
+// --- NICKNAME & PRIVATE SHARING LOGIC ---
+
+function promptNicknameAndStart(type) {
+  if (userNickname && userNickname.trim() !== "") {
+    startQuiz(type);
+  } else {
+    pendingQuizStartType = type;
+    DOM.nicknameInput.value = "";
+    DOM.nicknameModal.classList.add("active");
+  }
+}
+
+function buildResultTextForCopy() {
+  const dictionary = TRANSLATIONS[currentLanguage];
+  const includeAnger = DOM.toggleShareAnger ? DOM.toggleShareAnger.checked : true;
+  const includeDetails = DOM.toggleShareDetails ? DOM.toggleShareDetails.checked : true;
+  
+  let text = `[2026 Connect Retreat - Quiz Result]\n`;
+  text += `${currentLanguage === "ko" ? "이름/닉네임" : "Name/Nickname"}: ${userNickname || "Anonymous"}\n\n`;
+  
+  // 1. Love Languages Result
+  if (participantHistory.love !== "N/A") {
+    text += `❤️ ${dictionary.loveQuizTitle}: ${participantHistory.love}\n`;
+  }
+  
+  // 2. Apology Languages Result
+  if (participantHistory.apology !== "N/A") {
+    text += `🙏 ${dictionary.apologyQuizTitle}: ${participantHistory.apology}\n`;
+  }
+  
+  // 3. Anger Assessment Result
+  if (includeAnger && participantHistory.angerLevel !== "N/A") {
+    text += `⚡ ${dictionary.angerQuizTitle}: ${participantHistory.angerLevel}`;
+    if (includeDetails) {
+      text += ` (${participantHistory.angerScore} / 24)`;
+    }
+    text += `\n`;
+  }
+  
+  // Details Breakdown (If checked)
+  if (includeDetails) {
+    text += `\n[${dictionary.scoreBreakdown}]\n`;
+    if (activeQuizType === "anger" && includeAnger) {
+      let countA = 0, countB = 0, countC = 0;
+      quizQuestions.forEach((q, index) => {
+        const selectedLetter = userAnswers[index];
+        const optIndex = selectedLetter === "A" ? 0 : (selectedLetter === "B" ? 1 : 2);
+        const chosenType = q.options[optIndex].type;
+        if (chosenType === "A") countA++;
+        else if (chosenType === "B") countB++;
+        else if (chosenType === "C") countC++;
+      });
+      text += `- ${dictionary.anger_C}: ${countC} / 12\n`;
+      text += `- ${dictionary.anger_B}: ${countB} / 12\n`;
+      text += `- ${dictionary.anger_A}: ${countA} / 12\n`;
+    } else if (activeQuizType === "love" || activeQuizType === "apology") {
+      const scores = {};
+      const cats = activeQuizType === "love" ? ["A", "B", "C", "D", "E"] : ["R", "A", "M", "P", "F"];
+      cats.forEach(cat => scores[cat] = 0);
+      
+      quizQuestions.forEach((q, index) => {
+        const selectedLetter = userAnswers[index];
+        if (selectedLetter === "A") {
+          scores[q.optionA.type]++;
+        } else if (selectedLetter === "B") {
+          scores[q.optionB.type]++;
+        }
+      });
+      
+      const maxVal = activeQuizType === "love" ? 12 : 8;
+      Object.keys(scores)
+        .sort((x, y) => scores[y] - scores[x])
+        .forEach(type => {
+          const label = activeQuizType === "love" ? dictionary[`love_${type}`] : dictionary[`apology_${type}`];
+          text += `- ${label}: ${scores[type]} / ${maxVal}\n`;
+        });
+    }
+  }
+  
+  text += `\nTest powered by connect-retreat.com`;
+  
+  // Hidden Metadata 주석 포함
+  const metaAngerScore = includeAnger ? participantHistory.angerScore : "N/A";
+  const metaAngerLevel = includeAnger ? participantHistory.angerLevel : "N/A";
+  
+  text += `\n<!-- RETREAT_DATA:${userNickname || "Anonymous"}|${participantHistory.love}|${participantHistory.apology}|${metaAngerScore}|${metaAngerLevel} -->`;
+  
+  return text;
+}
+
+// --- FACILITATOR FUNCTIONS & PARSING ---
+
+function parseSharedResultsText() {
+  const inputText = DOM.resultsInput.value;
+  parsedMembers = [];
+  
+  // 1. 주석 메타데이터 매칭 (우선 적용)
+  const metaRegex = /<!-- RETREAT_DATA:([^|]*?)\|([^|]*?)\|([^|]*?)\|([^|]*?)\|([^|]*?) -->/g;
+  let match;
+  while ((match = metaRegex.exec(inputText)) !== null) {
+    const [_, nickname, love, apology, angerScore, angerLevel] = match;
+    parsedMembers.push({
+      nickname: nickname.trim(),
+      love: love.trim(),
+      apology: apology.trim(),
+      angerScore: angerScore.trim(),
+      angerLevel: angerLevel.trim()
+    });
+  }
+  
+  // 2. 만약 주석 매칭에 아무것도 안걸렸다면 일반 텍스트 정규식 파싱 시도 (Fallback)
+  if (parsedMembers.length === 0) {
+    const blocks = inputText.split(/\[2026 Connect Retreat - Quiz Result\]/i);
+    blocks.forEach(block => {
+      if (!block || block.trim() === "") return;
+      
+      const nameMatch = block.match(/(?:이름\/닉네임|Name\/Nickname):\s*([^\n]+)/i);
+      const loveMatch = block.match(/(?:5 Love Languages Test|사랑의 5가지 언어 소개|사랑의 5가지 언어):\s*([^\n]+)/i);
+      const apologyMatch = block.match(/(?:5 Apology Languages Test|사과의 5가지 언어 소개|사과의 5가지 언어):\s*([^\n]+)/i);
+      const angerMatch = block.match(/(?:Personal Anger Assessment|분노 다스리기 평가):\s*([^\n(]+)/i);
+      
+      let angerScore = "N/A";
+      let angerLevel = "N/A";
+      if (angerMatch) {
+        angerLevel = angerMatch[1].trim();
+        const scoreMatch = block.match(/(\d+)\s*\/\s*24/);
+        if (scoreMatch) {
+          angerScore = scoreMatch[1];
+        }
+      }
+      
+      if (nameMatch) {
+        parsedMembers.push({
+          nickname: nameMatch[1].trim(),
+          love: loveMatch ? loveMatch[1].trim() : "N/A",
+          apology: apologyMatch ? apologyMatch[1].trim() : "N/A",
+          angerScore: angerScore,
+          angerLevel: angerLevel
+        });
+      }
+    });
+  }
+  
+  renderMembersTable();
+}
+
+function renderMembersTable() {
+  const dictionary = TRANSLATIONS[currentLanguage];
+  DOM.membersTableBody.innerHTML = "";
+  
+  if (parsedMembers.length === 0) {
+    showToast(dictionary.noDataFound);
+    DOM.membersListCard.style.display = "none";
+    return;
+  }
+  
+  DOM.membersListCard.style.display = "block";
+  DOM.memberCountBadge.textContent = `${dictionary.totalMembers} ${parsedMembers.length}${currentLanguage === "ko" ? "명" : ""}`;
+  
+  parsedMembers.forEach(m => {
+    const tr = document.createElement("tr");
+    tr.style.borderBottom = "1px solid var(--border-light)";
+    tr.innerHTML = `
+      <td style="padding: 10px; font-weight: 700;">${m.nickname}</td>
+      <td style="padding: 10px; color: var(--color-primary);">${m.love}</td>
+      <td style="padding: 10px; color: var(--color-secondary);">${m.apology}</td>
+      <td style="padding: 10px; color: var(--color-warn);">${m.angerLevel === "N/A" ? "N/A" : `${m.angerLevel} (${m.angerScore})`}</td>
+    `;
+    DOM.membersTableBody.appendChild(tr);
+  });
+  
+  DOM.membersListCard.scrollIntoView({ behavior: "smooth" });
+}
+
+function generateGroups() {
+  const groupNum = parseInt(DOM.groupCount.value) || 3;
+  const criteria = document.querySelector('input[name="criteria"]:checked').value;
+  
+  if (parsedMembers.length === 0) return;
+  
+  const teams = Array.from({ length: groupNum }, (_, i) => ({
+    name: currentLanguage === "ko" ? `${i + 1}조` : `Group ${i + 1}`,
+    members: []
+  }));
+  
+  const shuffled = [...parsedMembers].sort(() => Math.random() - 0.5);
+  
+  if (criteria === "diverse") {
+    const buckets = {};
+    shuffled.forEach(m => {
+      const key = m.love || "Unknown";
+      if (!buckets[key]) buckets[key] = [];
+      buckets[key].push(m);
+    });
+    
+    const sortedList = [];
+    const keys = Object.keys(buckets);
+    let hasMore = true;
+    let index = 0;
+    while (hasMore) {
+      hasMore = false;
+      keys.forEach(k => {
+        if (buckets[k][index]) {
+          sortedList.push(buckets[k][index]);
+          hasMore = true;
+        }
+      });
+      index++;
+    }
+    
+    sortedList.forEach((member, i) => {
+      teams[i % groupNum].members.push(member);
+    });
+  } else {
+    const sortedList = [...shuffled].sort((x, y) => (x.love || "").localeCompare(y.love || ""));
+    sortedList.forEach((member, i) => {
+      teams[i % groupNum].members.push(member);
+    });
+  }
+  
+  renderTeams(teams);
+}
+
+function renderTeams(teams) {
+  DOM.groupsContainer.innerHTML = "";
+  let resultText = `[2026 Connect Retreat - 소그룹 조 편성 결과]\n\n`;
+  
+  teams.forEach(team => {
+    const card = document.createElement("div");
+    card.className = "group-card";
+    
+    let membersHtml = "";
+    resultText += `■ ${team.name}\n`;
+    
+    team.members.forEach(m => {
+      membersHtml += `
+        <div class="group-member-item">
+          <span>${m.nickname}</span>
+          <span class="group-member-tag">${m.love !== "N/A" ? m.love.split(" ")[0] : "N/A"}</span>
+        </div>
+      `;
+      resultText += `- ${m.nickname} (${m.love !== "N/A" ? m.love : "N/A"})\n`;
+    });
+    
+    card.innerHTML = `
+      <h4 style="margin: 0 0 10px 0; font-size: 1.05rem; color: var(--color-secondary); border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">${team.name} (${team.members.length}명)</h4>
+      <div style="margin-top: 10px;">
+        ${membersHtml || `<span style="font-size: 0.85rem; color: var(--text-muted);">배정 인원 없음</span>`}
+      </div>
+    `;
+    DOM.groupsContainer.appendChild(card);
+    resultText += `\n`;
+  });
+  
+  lastMatchedTeamsText = resultText;
+  DOM.groupsResultCard.style.display = "block";
+  DOM.groupsResultCard.scrollIntoView({ behavior: "smooth" });
+}
+
+function copyGroupsResult() {
+  if (!lastMatchedTeamsText) return;
+  navigator.clipboard.writeText(lastMatchedTeamsText)
+    .then(() => {
+      showToast(TRANSLATIONS[currentLanguage].groupsCopied);
     });
 }
 
@@ -2225,7 +2628,7 @@ function setupEventListeners() {
   DOM.logoContainer.addEventListener("click", () => showScreen("home"));
   
   // Home Screen
-  DOM.loveStartBtn.addEventListener("click", () => startQuiz("love"));
+  DOM.loveStartBtn.addEventListener("click", () => promptNicknameAndStart("love"));
   if (DOM.loveLearnBtn) {
     DOM.loveLearnBtn.addEventListener("click", () => {
       currentInfoFilter = "love";
@@ -2233,7 +2636,7 @@ function setupEventListeners() {
       renderInfoDetails(currentInfoFilter);
     });
   }
-  DOM.apologyStartBtn.addEventListener("click", () => startQuiz("apology"));
+  DOM.apologyStartBtn.addEventListener("click", () => promptNicknameAndStart("apology"));
   if (DOM.apologyLearnBtn) {
     DOM.apologyLearnBtn.addEventListener("click", () => {
       currentInfoFilter = "apology";
@@ -2243,7 +2646,7 @@ function setupEventListeners() {
   }
   const angerStartBtn = document.getElementById("anger-start-btn");
   if (angerStartBtn) {
-    angerStartBtn.addEventListener("click", () => startQuiz("anger"));
+    angerStartBtn.addEventListener("click", () => promptNicknameAndStart("anger"));
   }
   if (DOM.angerLearnBtn) {
     DOM.angerLearnBtn.addEventListener("click", () => {
@@ -2268,6 +2671,62 @@ function setupEventListeners() {
   
   // Info Screen
   DOM.infoHomeBtn.addEventListener("click", () => showScreen("home"));
+  
+  // Nickname Modal listeners
+  if (DOM.nicknameSubmitBtn) {
+    DOM.nicknameSubmitBtn.addEventListener("click", () => {
+      const val = DOM.nicknameInput.value.trim();
+      if (!val) {
+        showToast(TRANSLATIONS[currentLanguage].nicknameRequired);
+        return;
+      }
+      userNickname = val;
+      DOM.nicknameModal.classList.remove("active");
+      startQuiz(pendingQuizStartType);
+    });
+  }
+  
+  if (DOM.nicknameCloseBtn) {
+    DOM.nicknameCloseBtn.addEventListener("click", () => {
+      DOM.nicknameModal.classList.remove("active");
+      pendingQuizStartType = "";
+    });
+  }
+  
+  if (DOM.nicknameModal) {
+    DOM.nicknameModal.addEventListener("click", (e) => {
+      if (e.target === DOM.nicknameModal) {
+        DOM.nicknameModal.classList.remove("active");
+        pendingQuizStartType = "";
+      }
+    });
+  }
+
+  // Facilitator Screen listeners
+  if (DOM.facilitatorOpenBtn) {
+    DOM.facilitatorOpenBtn.addEventListener("click", () => {
+      DOM.resultsInput.value = "";
+      DOM.membersListCard.style.display = "none";
+      DOM.groupsResultCard.style.display = "none";
+      showScreen("facilitator");
+    });
+  }
+  
+  if (DOM.parseResultsBtn) {
+    DOM.parseResultsBtn.addEventListener("click", parseSharedResultsText);
+  }
+  
+  if (DOM.generateGroupsBtn) {
+    DOM.generateGroupsBtn.addEventListener("click", generateGroups);
+  }
+  
+  if (DOM.copyGroupsBtn) {
+    DOM.copyGroupsBtn.addEventListener("click", copyGroupsResult);
+  }
+  
+  if (DOM.facilitatorBackBtn) {
+    DOM.facilitatorBackBtn.addEventListener("click", () => showScreen("home"));
+  }
   
   // App Manual Modal listeners
   const manualModal = document.getElementById("manual-modal");
