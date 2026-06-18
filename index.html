@@ -156,6 +156,14 @@
         <button class="action-btn primary" id="share-btn">🔗 결과 복사하기</button>
         <button class="action-btn secondary" id="learn-more-btn">📘 언어 설명보기</button>
       </div>
+      <div class="action-group" style="margin-top: 10px;">
+        <button class="action-btn" id="save-image-btn" style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; width: 100%;">
+          📸 결과 이미지로 저장 / Save as Image
+        </button>
+        <button class="action-btn" id="share-image-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; width: 100%;">
+          💬 카톡으로 공유 / Share via KakaoTalk
+        </button>
+      </div>
       
       <button class="action-btn" id="retake-btn" style="width: 100%; margin-top: 16px;">
         🔄 테스트 다시하기
@@ -292,6 +300,8 @@
   <!-- Toast Notification Overlay -->
   <div class="toast" id="toast-notification">복사되었습니다!</div>
 
+  <!-- html2canvas: results image export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <!-- Javascript -->
   <script src="app.js"></script>
 </body>

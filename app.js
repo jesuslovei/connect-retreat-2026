@@ -1685,6 +1685,8 @@ const DOM = {
   chartContainer: document.getElementById("chart-container"),
   retakeBtn: document.getElementById("retake-btn"),
   shareBtn: document.getElementById("share-btn"),
+  saveImageBtn: document.getElementById("save-image-btn"),
+  shareImageBtn: document.getElementById("share-image-btn"),
   learnMoreBtn: document.getElementById("learn-more-btn"),
   toggleShareAnger: document.getElementById("toggle-share-anger"),
   toggleShareDetails: document.getElementById("toggle-share-details"),
@@ -2619,7 +2621,99 @@ function showToast(message) {
 }
 
 
-// --- 10. BIND EVENT LISTENERS & SETUP ---
+// --- 이미지 저장 / 카톡 공유 ---
+
+async function captureResultsCard() {
+  // Capture both glass-cards in the results screen
+  const resultsSection = document.getElementById("results-screen");
+  const cards = resultsSection.querySelectorAll(".glass-card");
+  
+  // Create a wrapper to capture just the data cards (not buttons)
+  const wrapper = document.createElement("div");
+  wrapper.style.cssText = "position:fixed;left:-9999px;top:0;background:#090915;padding:20px;border-radius:20px;";
+  cards.forEach(card => wrapper.appendChild(card.cloneNode(true)));
+  document.body.appendChild(wrapper);
+  
+  const canvas = await html2canvas(wrapper, {
+    backgroundColor: "#090915",
+    scale: 2,
+    useCORS: true,
+    logging: false
+  });
+  
+  document.body.removeChild(wrapper);
+  return canvas;
+}
+
+async function saveResultsAsImage() {
+  const btn = DOM.saveImageBtn;
+  const orig = btn.textContent;
+  btn.textContent = currentLanguage === "ko" ? "⏳ 생성 중..." : "⏳ Generating...";
+  btn.disabled = true;
+  try {
+    const canvas = await captureResultsCard();
+    const link = document.createElement("a");
+    const name = (userNickname || "result").replace(/\s+/g, "_");
+    link.download = `${name}_결과.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showToast(currentLanguage === "ko" ? "📸 이미지 저장 완료!" : "📸 Image saved!");
+  } catch (e) {
+    console.error(e);
+    showToast(currentLanguage === "ko" ? "❌ 저장 실패" : "❌ Save failed");
+  } finally {
+    btn.textContent = orig;
+    btn.disabled = false;
+  }
+}
+
+async function shareResultsImage() {
+  const btn = DOM.shareImageBtn;
+  const orig = btn.textContent;
+  btn.textContent = currentLanguage === "ko" ? "⏳ 공유 준비 중..." : "⏳ Preparing...";
+  btn.disabled = true;
+  try {
+    const canvas = await captureResultsCard();
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    const name = (userNickname || "result").replace(/\s+/g, "_");
+    const file = new File([blob], `${name}_결과.png`, { type: "image/png" });
+    
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: currentLanguage === "ko" ? `${userNickname}의 테스트 결과` : `${userNickname}'s Quiz Result`,
+        text: currentLanguage === "ko"
+          ? `✨ 2026 Connect Retreat 테스트 결과 — ${userNickname}`
+          : `✨ 2026 Connect Retreat Quiz Result — ${userNickname}`
+      });
+    } else if (navigator.share) {
+      await navigator.share({
+        title: currentLanguage === "ko" ? "2026 Connect Retreat 결과" : "2026 Connect Retreat Result",
+        text: currentLanguage === "ko"
+          ? `✨ ${userNickname}의 테스트 결과\nhttps://jesuslovei.github.io/connect-retreat-test/`
+          : `✨ ${userNickname}'s quiz result\nhttps://jesuslovei.github.io/connect-retreat-test/`
+      });
+    } else {
+      // PC fallback: just download
+      const link = document.createElement("a");
+      link.download = `${name}_결과.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast(currentLanguage === "ko"
+        ? "💾 PC에서는 이미지로 저장됩니다!"
+        : "💾 Image downloaded — share it manually!");
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") {
+      console.error(e);
+      showToast(currentLanguage === "ko" ? "❌ 공유 실패" : "❌ Share failed");
+    }
+  } finally {
+    btn.textContent = orig;
+    btn.disabled = false;
+  }
+}
+
 
 function setupEventListeners() {
   // Header elements
@@ -2663,6 +2757,8 @@ function setupEventListeners() {
   // Results Screen
   DOM.retakeBtn.addEventListener("click", () => startQuiz(activeQuizType));
   DOM.shareBtn.addEventListener("click", copyResultsToClipboard);
+  if (DOM.saveImageBtn) DOM.saveImageBtn.addEventListener("click", saveResultsAsImage);
+  if (DOM.shareImageBtn) DOM.shareImageBtn.addEventListener("click", shareResultsImage);
   DOM.learnMoreBtn.addEventListener("click", () => {
     currentInfoFilter = activeQuizType;
     showScreen("info");

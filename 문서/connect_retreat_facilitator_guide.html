@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @page {
+    size: letter;
+    margin: 0;
+  }
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+    background-color: #fafaf9;
+  }
+  .print-page {
+    width: 8.5in;
+    height: 11in;
+    padding: 0.25in 0.4in;
+    box-sizing: border-box;
+    page-break-after: always;
+    background-color: #fafaf9;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .print-page:last-child {
+    page-break-after: avoid;
+  }
+  .header-container {
+    text-align: center;
+    border-bottom: 3px double #b45309;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 21px;
+    color: #78350f;
+    margin: 0 0 3px 0;
+    font-weight: 800;
+  }
+  .theme-banner {
+    background-color: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 9.5px;
+    color: #78350f;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+  .meta-tag {
+    font-size: 10.5px;
+    color: #4b5563;
+    font-weight: 600;
+  }
+  .section-header {
+    font-size: 13px;
+    font-weight: bold;
+    color: #1e293b;
+    border-left: 4px solid #b45309;
+    padding-left: 8px;
+    margin: 8px 0 4px 0;
+  }
+  table.r1-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    font-size: 9.5px;
+  }
+  table.r1-table td {
+    padding: 4px 8px;
+    border: 1px solid #e7e5e4;
+  }
+  .badge-col {
+    width: 11%;
+    text-align: center;
+    font-weight: bold;
+    background-color: #fffbeb;
+    color: #b45309;
+    border-color: #fcd34d !important;
+  }
+  .q-col {
+    background-color: #ffffff;
+  }
+  .q-ko {
+    font-weight: bold;
+    color: #1e293b;
+    margin-bottom: 1px;
+    font-size: 10px;
+  }
+  .q-en {
+    font-style: italic;
+    color: #6b7280;
+    font-size: 8.5px;
+  }
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .cell-column {
+    border-radius: 8px;
+    border: 2px solid;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  .men-column {
+    background-color: #f0f7ff;
+    border-color: #93c5fd;
+  }
+  .women-column {
+    background-color: #fff5f5;
+    border-color: #fecdd3;
+  }
+  .column-title {
+    text-align: center;
+    font-size: 9.5px;
+    font-weight: bold;
+    border-bottom: 1px solid;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .men-column .column-title {
+    color: #1e3a8a;
+    border-color: #93c5fd;
+  }
+  .women-column .column-title {
+    color: #9f1239;
+    border-color: #fecdd3;
+  }
+  .q-item {
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .q-item:last-child {
+    margin-bottom: 0;
+  }
+  .badge-inline {
+    font-weight: bold;
+    margin-right: 4px;
+  }
+  .men-column .badge-inline { color: #1e3a8a; }
+  .women-column .badge-inline { color: #9f1239; }
+  .page-footer {
+    text-align: center;
+    font-size: 8.5px;
+    color: #9ca3af;
+    border-top: 1px dashed #e5e7eb;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PAGE 1: ROUND 1 & ROUND 2 -->
+  <div class="print-page">
+    <div>
+      <div class="header-container">
+        <h1>2026 커넥트 리트릿 소그룹 인도자용 질문 가이드 카드</h1>
+        <div class="theme-banner">주제: 섬김으로 다스리는 하나님 나라 (누가복음 22:27) &nbsp;|&nbsp; Theme: The Kingdom of God Governed by Service (Luke 22:27)</div>
+        <div class="meta-tag">FACILITATOR'S QUESTION GUIDE (PAGE 1 / 2)</div>
+      </div>
+      
+      <div class="section-header">ROUND 1. 가트맨 러브맵 퀴즈 (전체 제비뽑기 질문) / Round 1. Gottman Love Map Quiz</div>
+      <table class="r1-table">
+        <tbody>
+          <tr>
+            <td class="badge-col">Q1</td>
+            <td class="q-col">
+              <div class="q-ko">내 배우자의 생일과 우리 부부의<br>결혼기념일 날짜를 정확히 기억하는가?</div>
+              <div class="q-en">Do you accurately remember your spouse's birthday and your wedding anniversary date?</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="badge-col">Q2</td>
+            <td class="q-col">
+              <div class="q-ko">배우자가 처음 나를 만났을 때 입었던<br>옷의 종류나 색상을 상세히 기억해낼 수 있는가?</div>
+              <div class="q-en">Do you remember in detail the type or color of clothes your spouse wore when you first met?</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="badge-col">Q3</td>
+            <td class="q-col">
+              <div class="q-ko">배우자가 돈 걱정 없이 일주일 동안 단둘이 여행 갈 수 있다면<br>가장 가고 싶어 하는 꿈의 장소는?</div>
+              <div class="q-en">If your spouse could travel alone with you for a week without worrying about money, what would be their dream destination?</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="badge-col">Q4</td>
+            <td class="q-col">
+              <div class="q-ko">배우자가 현재 일상이나 직장에서 겪고 있는<br>가장 고통스러운 인생의 스트레스 요인 2가지는?</div>
+              <div class="q-en">What are the two most painful life stressors your spouse is currently experiencing at daily life or work?</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="badge-col">Q5</td>
+            <td class="q-col">
+              <div class="q-ko">배우자가 인생에서 가장 자랑스럽게 생각하는<br>순간이나 성취는 무엇인가?</div>
+              <div class="q-en">What moment or achievement in life is your spouse most proud of?</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="badge-col">Q6</td>
+            <td class="q-col">
+              <div class="q-ko">배우자가 가장 사랑하고 의지하는<br>베스트 프렌드 2명의 이름은 무엇인가?</div>
+              <div class="q-en">What are the names of the two best friends your spouse loves and relies on the most?</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="badge-col">Q7</td>
+            <td class="q-col">
+              <div class="q-ko">배우자가 지치고 화가 나서 집에 돌아왔을 때,<br>가장 기쁘게 먹어 치우는 소울 푸드는 무엇인가?</div>
+              <div class="q-en">What is the soul food your spouse happily devours when they return home exhausted and angry?</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="badge-col">WILD CARD</td>
+            <td class="q-col">
+              <div class="q-ko">자유 질문: 오늘 배우자에게 가장 고맙거나<br>미안했던 일을 솔직하게 물어보세요.</div>
+              <div class="q-en">Free Question: Honestly ask your spouse what you are most grateful for or sorry for today.</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div class="section-header">ROUND 2. 사랑의 5언어 테스트 및 불일치 분석 / Round 2. 5 Love Languages & Mismatch</div>
+      <div class="grid-2col">
+        <!-- Men -->
+        <div class="cell-column men-column">
+          <div class="column-title">🧑 남편용 질문 (Men's Cell Questions)</div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q1.</span>오늘 진단으로 밝혀진 나의 제1 사랑의 언어는 무엇이며,<br>내가 그동안 아내에게 사랑을 주기 위해 고집했던 나만의 방식(미스매치)은<br>아내의 사랑의 언어와 어떻게 달랐는지 고백해 봅시다.</div>
+            <div class="q-en">What is your primary Love Language from today's test, and how did your own way of expressing love (mismatch) differ from your wife's actual Love Language?</div>
+          </div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q2.</span>아내가 나에게 자주했던 불평(Complaints)이나 서운해했던 요구 사항은 무엇이었습니까?<br>그 불평 속에 감춰진 아내의 진짜 사랑의 언어가 무엇이었는지<br>오늘 이론에 비추어 역추적해 봅시다.</div>
+            <div class="q-en">What complaints or requests did your wife frequently make? Looking at today's concepts, let's trace back to what her actual Love Language hidden behind those complaints was.</div>
+          </div>
+        </div>
+        <!-- Women -->
+        <div class="cell-column women-column">
+          <div class="column-title">👩 아내용 질문 (Women's Cell Questions)</div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q1.</span>오늘 테스트 결과를 바탕으로, 남편이 나에게 사랑을 채워주기 위해 서툴게 노력했던 행동<br>(예: 표현은 서툴지만 행동으로 마음을 대신했던 부분)을 오해하거나 '사랑이 식었다'며<br>밀쳐냈던 적은 언제였는지 털어놓아 봅시다.</div>
+            <div class="q-en">Based on today's test, when did you misunderstand or reject your husband's clumsy efforts to love you (e.g., showing love through actions rather than words), thinking that his love had cooled?</div>
+          </div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q2.</span>남편이 나에게 자주 했던 불평이나 갈망했던 정서적 피드백<br>(예: 격려의 말이나 따뜻한 인정과 관심)은 무엇이었습니까?<br>남편이 내게 그토록 요구했던 사랑의 주파수를 역추적하여 발견한 것을 나누어 봅시다.</div>
+            <div class="q-en">What complaints or emotional feedback (e.g., words of encouragement or recognition) did your husband frequently seek? Let's trace back and share what love frequency he was longing for from you.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer">
+      2026 Connect Retreat © 3040 장년사역팀  |  인도자용 질문 요약본 (Page 1)
+    </div>
+  </div>
+
+  <!-- PAGE 2: ROUND 3 & ROUND 4 & ROUND 5 -->
+  <div class="print-page">
+    <div>
+      <div class="header-container">
+        <h1>2026 커넥트 리트릿 소그룹 인도자용 질문 가이드 카드</h1>
+        <div class="theme-banner">주제: 섬김으로 다스리는 하나님 나라 (누가복음 22:27) &nbsp;|&nbsp; Theme: The Kingdom of God Governed by Service (Luke 22:27)</div>
+        <div class="meta-tag">FACILITATOR'S QUESTION GUIDE (PAGE 2 / 2)</div>
+      </div>
+      
+      <!-- ROUND 3 -->
+      <div class="section-header">ROUND 3. 사과의 5언어 테스트 및 갈등 봉합 추적 / Round 3. 5 Apology Languages</div>
+      <div class="grid-2col">
+        <!-- Men -->
+        <div class="cell-column men-column">
+          <div class="column-title">🧑 남편용 질문 (Men's Cell Questions)</div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q1.</span>갈등 상황에서 나는 평소 아내에게 어떻게 사과해 왔습니까?<br>나의 사과 방식에 어떤 한계(방어적 태도, 공감 부족, 타이밍 미루기 등)가 있었는지 돌아보고,<br>아내가 진정으로 바라는 사과의 태도는 무엇일지 솔직하게 나누어 봅시다.</div>
+            <div class="q-en">How do you usually apologize to your wife during conflicts? Reflect on what limitations (defensive attitude, lack of empathy, delaying, etc.) exist in your way of apologizing, and discuss what kind of apology attitude your wife truly needs.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q2.</span>아내가 진정으로 원했던 사과의 언어가 무엇이었는지 과거 사례를 통해<br>역추적해 보고, 아내의 상처받은 감정에 다가서기 위한 올바른 사과 방식을 재설계해 봅시다.</div>
+            <div class="q-en">What apology language did your wife truly need? Based on past experiences, let's redesign a proper way to apologize and heal her hurt feelings.</div>
+          </div>
+        </div>
+        <!-- Women -->
+        <div class="cell-column women-column">
+          <div class="column-title">👩 아내용 질문 (Women's Cell Questions)</div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q1.</span>내 남편이 나에게 잘못을 고백해 올 때, 나는 남편의 서툰 사과 표현 방식을 쉽게 받아들이지 못하고<br>깎아내리거나 용서를 지체했던 적은 언제였는지 솔직히 털어놓아 봅시다.</div>
+            <div class="q-en">When your husband confessed his mistakes, did you find it difficult to accept his clumsy apology, dismiss his efforts, or withhold forgiveness for a long time?</div>
+          </div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q2.</span>남편이 나에게 듣고 싶어 했던 '존중과 수용의 사과 언어'는 무엇이며,<br>남편 나름대로 갈등을 모면하고 관계를 회복하려 애썼던 서툰 사과의 노력을<br>어떻게 성경적으로 용납하고 권위를 세워줄지 대안을 나누어 봅시다.</div>
+            <div class="q-en">What 'apology language of respect and acceptance' did your husband need? How can you biblically accept his clumsy attempts to reconcile in his own way and build up his authority.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROUND 4 -->
+      <div class="section-header">ROUND 4. 소그룹 대면 질문 (남성 독소무기 대면 / 여성 심층감정 공감) / Round 4. Toxins & Fears</div>
+      <div class="grid-2col">
+        <!-- Men -->
+        <div class="cell-column men-column">
+          <div class="column-title">🧑 남편용 질문 (Men's Cell Questions)</div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q1.</span>나의 원가정(성장기 부모와의 관계, 상처)에서 해결되지 않은 미움이나 상실감이,<br>현재 아내의 사소한 말투나 실수 앞에서 비정상적인 분노로 투사되고 있지는 않은지<br>정직하게 직면해 봅시다.</div>
+            <div class="q-en">Confront whether unresolved resentment or loss from your family of origin (childhood wounds, parents) is being projected as abnormal anger toward your wife's minor words or mistakes.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q2.</span>[나의 언어적 독소 무기] 부부 싸움이나 갈등이 생겼을 때, 내가 무의식적으로 가장 자주 사용하는 '언어적 독소 무기'는 무엇입니까? (아래 선택지 중 선택하여 그 행동이 아내의 영혼에 어떤 깊은 상처와 고독을 안겨주었을지 돌아보고, 어떻게 이를 극복할 수 있을지 이야기해봅시다.)</div><div style="font-size: 8.5px; font-weight: normal; color: #475569; margin-left: 14px; text-align: left; line-height: 1.4;"><div style="margin-bottom: 2px;">① 비난형(Criticism): 아내의 행동이 아니라 "당신은 항상 왜 그래?"라며 인격 자체를 공격함.</div><div style="margin-bottom: 2px;">② 방어형(Defensiveness): 잘못을 인정하지 않고 "그러는 당신은 뭐 잘했는데?"라며 책임을 회피함.</div><div style="margin-bottom: 2px;">③ 경멸형(Contempt): 비꼬거나 무시하는 어조로 아내를 나보다 아래로 보며 깎아내림.</div><div style="margin-bottom: 2px;">④ 담쌓기형(Stonewalling): 싸움이 커지는 것이 싫어 입을 닫고 방으로 들어가거나 전화를 끊고 대화를 회피함.</div></div>
+            <div class="q-en">[My Verbal Toxic Weapon] What verbal toxic weapon do you unconsciously use most during conflicts? (Choose from below to reflect on what deep wounds and loneliness this behavior has caused in your wife's soul, and discuss how to overcome it.)</div><div style="font-size: 7.5px; font-weight: normal; color: #64748b; font-style: italic; margin-left: 14px; text-align: left; line-height: 1.3;"><div style="margin-bottom: 1px;">① Criticism: Attacking her character ("Why are you always like this?") rather than behavior.</div><div style="margin-bottom: 1px;">② Defensiveness: Denying responsibility and deflecting blame ("What about you?").</div><div style="margin-bottom: 1px;">③ Contempt: Belittling her with a sarcastic or dismissive tone.</div><div style="margin-bottom: 1px;">④ Stonewalling: Shutting down, walking away, or hanging up to avoid the fight.</div></div>
+          </div>
+        </div>
+        <!-- Women -->
+        <div class="cell-column women-column">
+          <div class="column-title">👩 아내용 질문 (Women's Cell Questions)</div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q1.</span>남편의 사소한 말이나 실수 앞에서 내 안에서 걷잡을 수 없이<br>격한 분노가 터져 나오는 근본적인 원가정적 가시(상처)는 무엇입니까?<br>어릴 적 사랑받지 못했거나 버려졌던 상처의 무의식적 투사는 아닌지 돌아봅시다.</div>
+            <div class="q-en">What is the childhood wound causing intense anger over your husband's minor mistakes or actions? Reflect if this is a projection of past neglect or abandonment.</div>
+          </div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q2.</span>[내 마음 속 진짜 두려움] 배우자와 심각한 갈등을 겪을 때, 내 마음 가장 깊은 바닥에 도사리고 있는 '진짜 두려움(심층 감정)'은 무엇입니까? (아래 선택지 중 선택하여 그 두려움이 남편에게 날카롭고 매서운 언어적 공격으로 표출되었던 실제 부부 갈등 사례를 솔직하게 고백하고, 어떻게 이를 극복할 수 있을지 이야기해봅시다.)</div><div style="font-size: 8.5px; font-weight: normal; color: #475569; margin-left: 14px; text-align: left; line-height: 1.4;"><div style="margin-bottom: 2px;">① 추적자의 공포: 배우자가 입을 닫고 피할 때, 이 세상에 나 혼자 버려진 것 같은 극심한 외로움과 고립감을 느낌.</div><div style="margin-bottom: 2px;">② 회피자의 공포: 배우자가 화를 내고 지적할 때, 내가 또 배우자를 실망시켰다는 죄책감과 무기력한 수치심을 느낌.</div><div style="margin-bottom: 2px;">③ 복합적 절망: 서로가 서로를 향해 완벽하게 벽을 쳐서 아무런 감정적 연결도 느껴지지 않아 절망스러움.</div></div>
+            <div class="q-en">[My Deepest Fear] What is the 'real fear' (deep emotion) lurking at the very bottom of your heart when you experience serious conflict with your spouse? (Choose from below to honestly confess a real conflict experience where this fear was expressed as a sharp, fierce verbal attack on your husband, and discuss how to overcome it.)</div><div style="font-size: 7.5px; font-weight: normal; color: #64748b; font-style: italic; margin-left: 14px; text-align: left; line-height: 1.3;"><div style="margin-bottom: 1px;">① Pursuer's Fear: Feeling extreme loneliness and isolation as if abandoned alone in the world when the spouse shuts down and avoids.</div><div style="margin-bottom: 1px;">② Avoider's Fear: Feeling guilt and helpless shame that I have disappointed my spouse again when they get angry and point out mistakes.</div><div style="margin-bottom: 1px;">③ Combined Despair: Feeling despondent because both of us have completely walled off and no emotional connection is felt.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROUND 5 -->
+      <div class="section-header">ROUND 5. 성경적 섬김 및 행동 결단 / Round 5. Servant Leadership & Commitments</div>
+      <div class="grid-2col">
+        <!-- Men -->
+        <div class="cell-column men-column">
+          <div class="column-title">🧑 남편용 질문 (Men's Cell Questions)</div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q1.</span>에베소서 5장 33절 말씀 앞에서, 아내를 살리기 위해 오늘 밤 내가 아내에게 다가가<br>먼저 건넬 구체적인 "사과의 한 문장"과 이번 주에 이행할<br>"구체적 섬김의 행동" 한 가지를 결단해 기록해 봅시다.</div>
+            <div class="q-en">“However, let each one of you love his wife as himself, and let the wife see that she respects her husband. (Ephesians 5:33)”<br><br>In light of this scripture, what specific 'apology statement' will you offer your wife tonight, and what 'act of service' will you commit to performing this week to cherish her?</div>
+          </div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q2.</span></div><div style="font-size: 8.5px; font-weight: normal; color: #475569; margin-left: 14px; text-align: left; line-height: 1.4;"><div style="margin-bottom: 2px;">오늘 밤 아내에게 건넬 사과의 한 문장 / 이번 주 나의 섬김의 실천 약속</div></div>
+            <div class="q-en"></div><div style="font-size: 7.5px; font-weight: normal; color: #64748b; font-style: italic; margin-left: 14px; text-align: left; line-height: 1.3;"><div style="margin-bottom: 1px;">Write down your commitments:</div><div style="margin-bottom: 1px;">- Apology statement for tonight</div><div style="margin-bottom: 1px;">- Act of service for this week</div></div>
+          </div>
+        </div>
+        <!-- Women -->
+        <div class="cell-column women-column">
+          <div class="column-title">👩 아내용 질문 (Women's Cell Questions)</div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q1.</span>에베소서 5장 33절 말씀 앞에서, 하나님의 창조 질서에 따른 '돕는 배필'로서 오늘 밤 고단한<br>남편을 세워주기 위해 건넬 따뜻한 "인정의 말 한마디"와 "구체적 섬김의 접촉 행동"을<br>결단해 기록해 봅시다.</div>
+            <div class="q-en">“However, let each one of you love his wife as himself, and let the wife see that she respects her husband. (Ephesians 5:33)”<br><br>In light of this scripture, what warm 'word of recognition' will you offer your husband tonight, and what 'act of service through touch' will you commit to performing this week as a helper?</div>
+          </div>
+          <div class="q-item">
+            <div class="q-ko"><span class="badge-inline">Q2.</span></div><div style="font-size: 8.5px; font-weight: normal; color: #475569; margin-left: 14px; text-align: left; line-height: 1.4;"><div style="margin-bottom: 2px;">오늘 밤 남편에게 건넬 인정의 말 한마디 / 이번 주 나의 섬김의 실천 약속</div></div>
+            <div class="q-en"></div><div style="font-size: 7.5px; font-weight: normal; color: #64748b; font-style: italic; margin-left: 14px; text-align: left; line-height: 1.3;"><div style="margin-bottom: 1px;">Write down your commitments:</div><div style="margin-bottom: 1px;">- Recognition word for tonight</div><div style="margin-bottom: 1px;">- Act of service for this week</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="page-footer">
+      2026 Connect Retreat © 3040 장년사역팀  |  인도자용 질문 요약본 (Page 2)
+    </div>
+  </div>
+
+</body>
+</html>
