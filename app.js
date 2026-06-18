@@ -2630,9 +2630,30 @@ async function captureResultsCard() {
   
   // Create a wrapper to capture just the data cards (not buttons)
   const wrapper = document.createElement("div");
-  wrapper.style.cssText = "position:fixed;left:-9999px;top:0;background:#090915;padding:20px;border-radius:20px;";
-  cards.forEach(card => wrapper.appendChild(card.cloneNode(true)));
+  wrapper.style.cssText = "position:fixed;left:-9999px;top:0;background:#090915;padding:20px;border-radius:20px;width:420px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box;";
+  
+  // Prepend the Connect Retreat logo at the top
+  const logo = document.querySelector(".retreat-logo-img");
+  if (logo) {
+    const logoClone = logo.cloneNode(true);
+    logoClone.style.display = "block";
+    logoClone.style.width = "100%";
+    logoClone.style.height = "auto";
+    logoClone.style.marginBottom = "10px";
+    logoClone.style.borderRadius = "12px";
+    logoClone.style.border = "1px solid rgba(255, 255, 255, 0.1)";
+    wrapper.appendChild(logoClone);
+  }
+  
+  cards.forEach(card => {
+    const cardClone = card.cloneNode(true);
+    wrapper.appendChild(cardClone);
+  });
+  
   document.body.appendChild(wrapper);
+  
+  // Brief delay to ensure cloned image resources are ready for capture
+  await new Promise(resolve => setTimeout(resolve, 100));
   
   const canvas = await html2canvas(wrapper, {
     backgroundColor: "#090915",
