@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <!-- Ensure proper scaling on mobile devices -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>2026 Connect Retreat - Love & Apology Languages Quiz</title>
+  <title>2026 Connect Retreat - Relationship Profiler (SoulSync)</title>
   
   <!-- SEO Meta Tags -->
-  <meta name="description" content="A bilingual (Korean/English) personality profile test for the 5 Love Languages and 5 Apology Languages. Custom-built for the 2026 Connect Retreat.">
+  <meta name="description" content="A bilingual personality profile test for Love, Apology, and Anger styles. Powered by SoulSync.">
   <meta name="theme-color" content="#090915">
   
   <!-- Mobile Web App Capability (iOS/Android PWA) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Connect Quiz">
+  <meta name="apple-mobile-web-app-title" content="SoulSync">
   <link rel="apple-touch-icon" href="icon-192.png">
   
   <!-- Web App Manifest -->
@@ -27,8 +27,8 @@
   <!-- App Header -->
   <header>
     <div class="logo-container" id="logo-container">
-      <span class="logo-text" id="app-title">2026 Connect Retreat</span>
-      <span class="retreat-badge" id="app-subtitle">Love & Apology Quiz</span>
+      <span class="logo-text" id="app-title">SoulSync</span>
+      <span class="retreat-badge" id="app-subtitle" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); color: var(--text-bright);">Relationship Profiles</span>
     </div>
     <div class="controls-group">
       <button class="home-icon-btn" id="home-icon-btn" style="display: none;" title="Go Home">🏠</button>
@@ -41,12 +41,11 @@
     
     <!-- 1. Welcome / Home Screen -->
     <section class="screen active" id="home-screen">
-      <div class="hero-section">
-        <!-- Connect Retreat Banner Logo (If exists, it renders. Text description fallback is supported) -->
+      <div class="hero-section" style="padding: 20px 0;">
         <img src="2026_connect_retreat.png" alt="2026 Connect Retreat Banner" class="retreat-logo-img" onerror="this.style.display='none'">
         <h1 class="hero-title" id="welcome-heading">2026 Connect Retreat</h1>
         <p class="hero-subtitle" id="intro-text">
-          사랑의 5가지 언어와 사과의 5가지 언어는 관계를 단단하고 건강하게 가꾸는 최고의 지도입니다. 이번 2026 커넥트 리트릿을 통해 서로의 내면을 발견해 보세요.
+          관계의 깊이를 더하는 사랑, 사과, 분노 조절 성향 테스트를 통해 나와 소중한 사람들의 감정 스타일을 발견해 보세요.
         </p>
       </div>
 
@@ -77,10 +76,38 @@
           <button class="action-btn secondary" id="anger-start-btn" style="margin-top: 20px; width: 100%;">테스트 시작하기</button>
           <button class="action-btn" id="anger-learn-btn" style="margin-top: 10px; width: 100%;">📘 분노 다스리기 알아보기</button>
         </div>
+
+        <!-- MBTI Card -->
+        <div class="menu-card glass-card mbti-card" id="mbti-card">
+          <div class="menu-icon">🧠</div>
+          <h3 id="mbti-title">MBTI 성격 유형 검사</h3>
+          <p id="mbti-desc">나의 4가지 선호 지표를 기반으로 16가지 성격 유형을 파악합니다. (총 32문항)</p>
+          <button class="action-btn primary" id="mbti-start-btn" style="margin-top: 20px; width: 100%; background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%); color: var(--text-bright); border: none; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);">테스트 시작하기</button>
+          <button class="action-btn" id="mbti-learn-btn" style="margin-top: 10px; width: 100%;">📘 MBTI 유형 알아보기</button>
+        </div>
+
+        <!-- Enneagram Card -->
+        <div class="menu-card glass-card enneagram-card" id="enneagram-card">
+          <div class="menu-icon">🔮</div>
+          <h3 id="enneagram-title">9가지 에니어그램 성향</h3>
+          <p id="enneagram-desc">내면적 욕구와 동기를 분석하여 9가지 유형 중 나의 성향을 파악합니다. (총 81문항)</p>
+          <button class="action-btn secondary" id="enneagram-start-btn" style="margin-top: 20px; width: 100%; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); color: var(--text-bright); border: none; box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);">테스트 시작하기</button>
+          <button class="action-btn" id="enneagram-learn-btn" style="margin-top: 10px; width: 100%;">📘 에니어그램 유형 알아보기</button>
+        </div>
       </div>
       <footer class="home-footer" style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
         <button id="manual-open-btn" class="footer-link-btn">📖 앱 사용 및 설치 설명서</button>
-        <button id="facilitator-open-btn" class="footer-link-btn" style="opacity: 0.7;">⚙️ 인도자용 도구</button>
+
+        <!-- Prominent Facilitator Button -->
+        <div style="width: 100%; margin-top: 10px; padding: 16px; background: linear-gradient(135deg, rgba(147, 51, 234, 0.15), rgba(79, 70, 229, 0.15)); border: 1px solid rgba(147, 51, 234, 0.3); border-radius: 16px; text-align: center;">
+          <button id="facilitator-open-btn" style="width: 100%; padding: 16px 24px; font-size: 1.15rem; font-weight: 800; background: linear-gradient(135deg, #9333ea, #4f46e5); color: white; border: none; border-radius: 12px; cursor: pointer; letter-spacing: 0.5px;">
+            ⚙️ 인도자용 도구 (소그룹 조 편성)
+          </button>
+          <p style="margin: 10px 0 0; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">
+            📋 조원들의 결과를 붙여넣기하면 자동으로 소그룹을 편성합니다.<br>
+            🔀 골고루 섞기 / 비슷한 성향끼리 선택 가능
+          </p>
+        </div>
       </footer>
     </section>
 
@@ -117,21 +144,27 @@
 
     <!-- 3. Results Screen -->
     <section class="screen" id="results-screen">
-      <div class="glass-card dominant-card">
+      <div class="glass-card dominant-card" id="dominant-card" style="cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;">
         <div class="results-header">
           <h2 id="results-heading">테스트 결과</h2>
           <span class="dominant-badge" id="dominant-badge">나의 대표 언어</span>
-          <h1 class="dominant-name" id="dominant-name">함께하는 시간</h1>
+          <h1 class="dominant-name" id="dominant-name">함께하는 시간 <span style="font-size: 1.1rem; opacity: 0.7; margin-left: 4px;">ℹ️</span></h1>
         </div>
         <p class="dominant-description" id="dominant-description">
           대표 언어에 대한 설명이 들어갑니다.
         </p>
+        <div style="text-align: center; margin-top: 12px; font-size: 0.85rem; color: var(--color-accent); font-weight: 700;">
+          <span id="click-details-notice">🔍 상세 성향 특징 및 소통 가이드 보기</span>
+        </div>
       </div>
 
       <div class="glass-card">
         <h3 id="score-breakdown-heading">세부 점수 분포</h3>
         <div class="chart-bar-container" id="chart-container">
           <!-- Dynamic progress bars inserted here -->
+        </div>
+        <div id="enneagram-chart-container" style="display: none; justify-content: center; align-items: center; margin: 20px auto; width: 100%; max-width: 320px;">
+          <!-- SVG Radar Chart rendered dynamically -->
         </div>
       </div>
 
@@ -154,15 +187,13 @@
 
       <div class="action-group">
         <button class="action-btn primary" id="share-btn">🔗 결과 복사하기</button>
-        <button class="action-btn secondary" id="learn-more-btn">📘 언어 설명보기</button>
-      </div>
-      <div class="action-group" style="margin-top: 10px;">
         <button class="action-btn" id="save-image-btn" style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; width: 100%;">
           📸 결과 이미지로 저장 / Save as Image
         </button>
         <button class="action-btn" id="share-image-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: none; width: 100%;">
-          💬 카톡으로 공유 / Share via KakaoTalk
+          💬 카톡으로 공유하기 / Share via KakaoTalk
         </button>
+        <button class="action-btn secondary" id="learn-more-btn">📘 언어 설명보기</button>
       </div>
       
       <button class="action-btn" id="retake-btn" style="width: 100%; margin-top: 16px;">
@@ -189,6 +220,16 @@
         <div id="anger-info-list">
           <!-- Inserted dynamically -->
         </div>
+
+        <h3 class="info-title" id="mbti-info-heading" style="color: var(--color-accent); border: none; font-size: 1.3rem; margin-top: 30px;">MBTI 성격 유형</h3>
+        <div id="mbti-info-list">
+          <!-- Inserted dynamically -->
+        </div>
+
+        <h3 class="info-title" id="enneagram-info-heading" style="color: var(--color-primary); border: none; font-size: 1.3rem; margin-top: 30px;">9가지 에니어그램 성향</h3>
+        <div id="enneagram-info-list">
+          <!-- Inserted dynamically -->
+        </div>
       </div>
 
       <button class="action-btn primary" id="info-home-btn" style="width: 100%;">
@@ -202,8 +243,22 @@
         <h2 class="info-title" id="facilitator-heading">⚙️ 인도자용 도구</h2>
         <p class="facilitator-intro" id="facilitator-desc" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">조원들의 결과 텍스트들을 모아서 분석하고 자동으로 소그룹 조를 편성합니다.</p>
         
-        <textarea id="results-input" placeholder="조원들이 공유한 결과 메시지들을 여기에 모두 붙여넣으세요..." style="width: 100%; height: 150px; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-light); background: rgba(255,255,255,0.02); color: var(--text-main); font-family: inherit; font-size: 0.9rem; box-sizing: border-box; resize: vertical;"></textarea>
-        <button class="action-btn primary" id="parse-results-btn" style="margin-top: 15px; width: 100%;">결과 가져오기 및 분석</button>
+        <!-- Facilitator Guide -->
+        <div style="background: rgba(147, 51, 234, 0.08); border: 1px solid rgba(147, 51, 234, 0.2); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+          <h4 style="margin: 0 0 12px; font-size: 1rem; color: var(--color-primary);">📖 인도자 가이드</h4>
+          <div style="font-size: 0.85rem; color: var(--text-main); line-height: 1.7;">
+            <p style="margin: 0 0 8px;"><strong>Step 1.</strong> 조원들에게 SoulSync 앱 링크를 공유합니다.</p>
+            <p style="margin: 0 0 8px;"><strong>Step 2.</strong> 각 조원이 원하는 테스트를 완료하고 <em>"결과 복사하기"</em> 버튼을 누릅니다.</p>
+            <p style="margin: 0 0 8px;"><strong>Step 3.</strong> 조원들이 카톡/문자로 보낸 결과를 아래 입력란에 <strong>모두 붙여넣기</strong>합니다.</p>
+            <p style="margin: 0 0 8px;"><strong>Step 4.</strong> "결과 가져오기 및 분석" 버튼을 누르면 자동으로 분석됩니다.</p>
+            <p style="margin: 0;"><strong>Step 5.</strong> 원하는 기준과 방식으로 소그룹 조를 편성합니다.</p>
+          </div>
+          <div style="margin-top: 12px; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; font-size: 0.8rem; color: var(--text-muted);">
+            💡 <strong>팁:</strong> 여러 테스트 결과를 한꺼번에 붙여넣어도 됩니다. 같은 사람의 결과는 자동으로 병합됩니다.
+          </div>
+        </div>
+        <textarea id="results-input" placeholder="조원들이 공유한 결과 메시지들을 여기에 모두 붙여넣으세요..." style="width: 100%; height: 150px; padding: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-light); background: rgba(255,255,255,0.02); color: var(--text-main); font-family: inherit; font-size: 0.95rem; box-sizing: border-box; resize: vertical;"></textarea>
+        <button class="action-btn primary" id="parse-results-btn" style="margin-top: 15px; width: 100%; padding: 18px; font-size: 1.1rem; font-weight: 800; background: linear-gradient(135deg, #9333ea, #4f46e5); border: none; border-radius: 12px; letter-spacing: 0.5px;">📋 결과 가져오기 및 분석</button>
       </div>
 
       <!-- Members Stats Section -->
@@ -220,6 +275,8 @@
                 <th id="th-love" style="text-align: left; padding: 10px; font-size: 0.85rem; color: var(--text-muted);">사랑의 언어</th>
                 <th id="th-apology" style="text-align: left; padding: 10px; font-size: 0.85rem; color: var(--text-muted);">사과의 언어</th>
                 <th id="th-anger" style="text-align: left; padding: 10px; font-size: 0.85rem; color: var(--text-muted);">분노 등급</th>
+                <th id="th-mbti" style="text-align: left; padding: 10px; font-size: 0.85rem; color: var(--text-muted);">MBTI</th>
+                <th id="th-enneagram" style="text-align: left; padding: 10px; font-size: 0.85rem; color: var(--text-muted);">에니어그램</th>
               </tr>
             </thead>
             <tbody id="members-table-body">
@@ -235,19 +292,35 @@
             <input type="number" id="group-count" min="1" max="20" value="3" style="width: 70px; padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: rgba(255,255,255,0.05); color: var(--text-main); font-weight: 700; text-align: center;">
           </div>
           
+          <div style="margin-top: 15px; margin-bottom: 15px; display: flex; align-items: center; gap: 15px;">
+            <label for="match-target-select" id="match-target-label" style="font-weight: 700; font-size: 0.95rem;">조 편성 기준 지표:</label>
+            <select id="match-target-select" style="padding: 8px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: #16162a; color: var(--text-main); font-weight: 700;">
+              <option value="love" selected>❤️ 사랑의 언어</option>
+              <option value="apology">🙏 사과의 언어</option>
+              <option value="anger">⚡ 분노 등급</option>
+              <option value="mbti">🧠 MBTI 유형</option>
+              <option value="enneagram">🔮 에니어그램</option>
+            </select>
+          </div>
+          
           <div style="margin-top: 15px; margin-bottom: 15px;">
-            <span id="match-criteria-label" style="display: block; font-weight: 700; margin-bottom: 10px; font-size: 0.95rem;">조 편성 기준:</span>
+            <span id="match-criteria-label" style="display: block; font-weight: 700; margin-bottom: 10px; font-size: 0.95rem;">조 편성 방식:</span>
             <div class="radio-option" style="display: flex; align-items: center; gap: 10px;">
               <input type="radio" id="crit-diverse" name="criteria" value="diverse" checked>
-              <label for="crit-diverse" id="criteria-diverse-label" style="font-size: 0.9rem; color: var(--text-main);">사랑의 언어가 골고루 섞이게 (추천)</label>
+              <label for="crit-diverse" id="criteria-diverse-label" style="font-size: 0.9rem; color: var(--text-main);">골고루 섞이게 (Diverse mix - 추천)</label>
             </div>
             <div class="radio-option" style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
               <input type="radio" id="crit-similar" name="criteria" value="similar">
-              <label for="crit-similar" id="criteria-similar-label" style="font-size: 0.9rem; color: var(--text-main);">사랑의 언어가 비슷한 사람끼리</label>
+              <label for="crit-similar" id="criteria-similar-label" style="font-size: 0.9rem; color: var(--text-main);">비슷한 유형끼리 (Similar grouping)</label>
             </div>
           </div>
           
-          <button class="action-btn" id="generate-groups-btn" style="margin-top: 20px; width: 100%; background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-accent) 100%); color: var(--text-bright); border: none; box-shadow: 0 4px 15px rgba(236,72,153,0.3);">소그룹 조 편성 실행</button>
+          <button class="action-btn" id="generate-groups-btn" style="margin-top: 20px; width: 100%; padding: 18px; font-size: 1.1rem; font-weight: 800; background: linear-gradient(135deg, #9333ea 0%, #4f46e5 100%); color: white; border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(147,51,234,0.3); letter-spacing: 0.5px;">✨ 소그룹 조 편성 실행</button>
+          
+          <!-- Premium Info -->
+          <div style="margin-top: 12px; padding: 10px; background: rgba(147,51,234,0.06); border-radius: 8px; text-align: center;">
+            <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">👑 5명 이하 무료 | 6명 이상 프리미엄 (₩9,900/월, 14일 무료 체험)</p>
+          </div>
         </div>
       </div>
 
@@ -260,8 +333,8 @@
         <button class="action-btn primary" id="copy-groups-btn" style="margin-top: 20px; width: 100%;">조 편성 결과 복사</button>
       </div>
 
-      <button class="action-btn" id="facilitator-back-btn" style="width: 100%; margin-top: 20px;">
-        뒤로 가기
+      <button class="action-btn" id="facilitator-back-btn" style="width: 100%; margin-top: 20px; padding: 16px; font-size: 1rem; font-weight: 700;">
+        ← 뒤로 가기
       </button>
     </section>
 
@@ -293,6 +366,19 @@
       </div>
       <div class="modal-body" id="manual-modal-body">
         <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Explanation Modal Overlay -->
+  <div class="modal-overlay" id="details-modal">
+    <div class="modal-content glass-card" style="max-width: 600px; width: 90%;">
+      <div class="modal-header">
+        <h3 id="details-modal-title" style="margin: 0;">성격 유형 상세 분석</h3>
+        <button class="close-btn" id="details-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="details-modal-body" style="max-height: 70vh; overflow-y: auto; padding-right: 5px;">
+        <!-- Detailed content loaded dynamically -->
       </div>
     </div>
   </div>

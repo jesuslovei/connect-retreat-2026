@@ -309,6 +309,10 @@ main {
   background: linear-gradient(135deg, var(--color-warn), var(--color-secondary));
 }
 
+.menu-card.mbti-card:hover .menu-icon {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+}
+
 .menu-card h3 {
   font-family: var(--font-display);
   font-size: 1.25rem;
@@ -712,12 +716,29 @@ main {
 
 .info-item {
   margin-bottom: 24px;
-  padding-left: 14px;
-  border-left: 3px solid var(--color-primary);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--color-primary);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
 }
 
 .info-item.apology {
   border-left-color: var(--color-secondary);
+}
+
+.info-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+#dominant-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.25);
 }
 
 .info-name {

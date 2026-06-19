@@ -1,7 +1,7 @@
 {
-  "name": "2026 Connect Retreat Quiz",
+  "name": "2026 Connect Retreat Quiz (SoulSync)",
   "short_name": "Connect Quiz",
-  "description": "Bilingual Love & Apology Languages Quiz for the 2026 Connect Retreat.",
+  "description": "Bilingual relationship profile test for Love, Apology, and Anger styles.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#090915",
